@@ -1,13 +1,10 @@
 User-agent: *
 Allow: /
 
-# Block admin panel, internal database files, and form handlers from search indexing
-Disallow: /Amul-Shop-AdminPanel/
-Disallow: /db/
-Disallow: /database/
-Disallow: /submit_contact.php
-Disallow: /submit_enquiry.php
-Disallow: /test_db.php
+# Block API endpoints, migrations, and config files from search indexing
+Disallow: /api/
+Disallow: /migrations/
+Disallow: /functions/
 
 # Point crawlers to sitemap
-Sitemap: https://shreelaxmiamul.fast-page.org/sitemap.xml
+Sitemap: https://shreelaxmiamul.pages.dev/sitemap.xml

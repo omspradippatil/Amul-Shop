@@ -1,0 +1,18 @@
+# Environment & secret files (never commit)
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Cloudflare / Wrangler local state
+.wrangler/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# OS & logs
+.DS_Store
+*.log

@@ -33,7 +33,18 @@ export async function onRequestPost(context) {
     const message = String(body.message ?? '').trim();
     const consent = body.termsCheck !== undefined && body.termsCheck !== '' && body.termsCheck !== '0' && body.termsCheck !== false ? 1 : 0;
 
-    if (!name || !/^[0-9]{10}$/.test(phone) || !preferredContact || !productCategory || !enquiryType || !message || consent !== 1) {
+    if (
+      !name || name.length > 100 ||
+      !/^[0-9]{10}$/.test(phone) ||
+      (email && (email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) ||
+      !preferredContact || preferredContact.length > 20 ||
+      !productCategory || productCategory.length > 50 ||
+      productName.length > 100 ||
+      !enquiryType || enquiryType.length > 50 ||
+      urgency.length > 20 ||
+      !message || message.length > 2000 ||
+      consent !== 1
+    ) {
       return jsonResponse(
         { success: false, message: 'Please complete all required fields with a valid 10-digit phone number.' },
         400
