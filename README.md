@@ -1,143 +1,78 @@
-# Shree Laxmi Amul Shopiee - Official Website
+# Shree Laxmi Amul Shopiee — Official Website
 
 ![Amul Logo](Amul.jpg)
 
-A professional website for Shree Laxmi Amul Shopiee, an authorized Amul outlet located in Pachmarg, Maharashtra. This website showcases the store's products, services, and provides an easy way for customers to get in touch.
+Official website for **Shree Laxmi Amul Shopiee**, an authorized Amul outlet located at 210, Pachmarg Road, opp. Police Station, Delwadi, Kudan, Maharashtra 401502.
 
-## 🌐 Live Website
+## Live Website
 
-The website is hosted on multiple platforms for reliability:
+- **Production:** [https://shreelaxmiamul.pages.dev](https://shreelaxmiamul.pages.dev)
 
-- Primary: [shreelaxmiamul.fast-page.org](https://shreelaxmiamul.fast-page.org)
-- Secondary: [shreelaxmiamul.byethost33.com](http://shreelaxmiamul.byethost33.com)
-- Tertiary: [shreelaxmiamul.is-great.net](https://shreelaxmiamul.is-great.net)
-- Quaternary: [shreelaxmiamul.is-great.org](https://shreelaxmiamul.is-great.org)
+## Features
 
-## ✨ Features
+- **Responsive Static Pages**: 10 fast, SEO-optimized HTML5 pages with Bootstrap 5, AOS animations, and Lightbox gallery
+- **Product Catalogue & Enquiry Pre-fill**: Filterable Amul product catalog with one-click enquiry links (`enquiry.html?category=...&product=...`)
+- **Cloudflare Pages Functions + D1 Backend**: Serverless `/api/contact`, `/api/enquiry`, and `/api/health` endpoints backed by Cloudflare D1 (SQLite)
+- **Security & SEO**: Security headers via `_headers`, crawler rules in `robots.txt`, updated `sitemap.xml`, and `301` redirects from legacy `.php` URLs in `_redirects`
+- **WhatsApp Integration**: Direct WhatsApp chat and store location integration
 
-- **Modern Responsive Design**: Fully responsive website that works on all devices
-- **Product Showcase**: Comprehensive display of Amul products offered at the store
-- **Contact & Enquiry Forms**: Easy ways for customers to get in touch
-- **Interactive Gallery**: Visual tour of the store and products
-- **Store Information**: Business hours, location with map integration, and services
-- **Nutritional Information**: Detailed nutritional data for Amul products
-- **FSSAI Certification**: Display of food safety certification
-- **WhatsApp Integration**: Direct messaging capability for quick customer inquiries
+## Tech Stack
 
-## 🛠️ Technologies Used
+- **Frontend**: HTML5, CSS3, Bootstrap 5.3, Bootstrap Icons, AOS, Vanilla JS
+- **Backend**: Cloudflare Pages Functions (`functions/api/*`) + Cloudflare D1 (SQLite)
+- **Local Development**: Zero-dependency Node.js server (`server.js`)
+- **Hosting & CI/CD**: Cloudflare Pages auto-deploying from GitHub `main`
 
-- HTML5, CSS3, JavaScript
-- PHP for backend functionality
-- Bootstrap 5 for responsive design
-- jQuery for DOM manipulation and AJAX calls
-- AOS (Animate On Scroll) library for animations
-- Font Awesome for icons
-- Google Maps API for location integration
-- PHPMailer for contact form functionality
-- Mobile-first approach for responsive design
-- Custom CSS variables for consistent theming
+## Local Development
 
-## 💻 Implementation Details
+Requires Node.js `>= 18`:
 
-- **Front-end Architecture**: Built with component-based approach
-- **Form Validation**: Client-side using JavaScript and server-side using PHP
-- **Responsive Images**: Implementation of srcset for optimal image loading
-- **SEO Optimization**: Meta tags, semantic HTML, and structured data
-- **Performance Optimization**: Minified assets, lazy loading images
-- **Cross-browser Testing**: Ensuring compatibility with Chrome, Firefox, Safari, Edge
-- **Analytics Integration**: Tracking user engagement and traffic sources
-
-## 🔧 Local Development Setup
-
-To set up this project locally:
-
-1. Clone the repository to your local XAMPP htdocs folder:
-   ```bash
-   git clone https://github.com/username/Amul-Shop.git c:\xampp\htdocs\Amul-Shop
-   ```
-   or download and extract the ZIP file to `c:\xampp\htdocs\Amul-Shop`
-
-2. Start Apache and MySQL servers in XAMPP Control Panel
-
-3. Import the database (if applicable):
-   - Navigate to phpMyAdmin (http://localhost/phpmyadmin)
-   - Create a new database named "amul_shop"
-   - Import the SQL file from the `database` folder
-
-4. Configure environment (if needed):
-   - Rename `config.example.php` to `config.php`
-   - Update database credentials and other settings
-
-5. Access the website at `http://localhost/Amul-Shop/`
-
-## 📁 Project Structure
-
+```bash
+npm start
+# Runs local static + API server at http://localhost:3000
 ```
+
+Or preview with Wrangler + local D1:
+
+```bash
+wrangler d1 migrations apply shreelaxmiamul-db --local
+wrangler pages dev .
+```
+
+## Project Structure
+
+```text
 Amul-Shop/
-├── assets/
-│   ├── css/
-│   │   ├── bootstrap.min.css
-│   │   ├── styles.css
-│   │   └── responsive.css
-│   ├── js/
-│   │   ├── bootstrap.bundle.min.js
-│   │   ├── jquery.min.js
-│   │   └── main.js
-│   ├── img/
-│   │   ├── products/
-│   │   ├── gallery/
-│   │   └── logo/
-│   └── fonts/
-├── includes/
-│   ├── header.php
-│   ├── footer.php
-│   ├── config.php
-│   └── functions.php
-├── pages/
-│   ├── about.php
-│   ├── products.php
-│   ├── gallery.php
-│   └── contact.php
-├── database/
-│   └── amul_shop.sql
-├── index.php
-├── contact.php
-├── products.php
-├── about.php
-├── LICENSE
-└── README.md
+├── index.html
+├── about.html
+├── products.html
+├── gallery.html
+├── contact.html
+├── enquiry.html
+├── faq.html
+├── nutritional-info.html
+├── privacy-policy.html
+├── terms.html
+├── css/                     # Shared, layout, and page-specific stylesheets
+├── js/                      # Shared UI, animation, and background scripts
+├── images/                  # Product and store gallery images
+├── functions/
+│   └── api/
+│       ├── contact.js       # POST /api/contact -> D1 contact_messages
+│       ├── enquiry.js       # POST /api/enquiry -> D1 product_enquiries
+│       └── health.js        # GET  /api/health  -> D1 connectivity check
+├── migrations/
+│   └── 0001_init.sql        # D1 (SQLite) schema
+├── _headers                 # Cloudflare Pages security headers
+├── _redirects               # 301 redirects from legacy *.php URLs
+├── robots.txt               # Crawler directives
+├── sitemap.xml              # XML sitemap
+├── wrangler.toml            # Cloudflare Pages + D1 binding config
+├── server.js                # Local Node.js dev server
+├── package.json
+└── .gitignore
 ```
 
-## 📞 Contact Information
+## Deployment
 
-If you encounter any issues with the website or have questions about the store:
-
-- **Owner Contact**: +91 9028915605
-- **Email**: omspradippatil@gmail.com
-- **Store Phone**: +91 9890377098
-- **Store Address**: 210, Pachmarg road, opp. police station, Delwadi, Kudan, Maharashtra 401502
-
-## 🔄 Maintenance & Updates
-
-The website is regularly updated with:
-- Latest product offerings
-- Promotional events
-- Price updates
-- Seasonal specials
-- New store announcements
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Amul (GCMMF) for providing official branding materials
-- Bootstrap team for the responsive framework
-- Font Awesome for the icon library
-- All customers who continue to support Shree Laxmi Amul Shopiee
-- Open source community for tools and resources
-
----
-
-© 2023 Shree Laxmi Amul Shopiee. All Rights Reserved.
+Pushing to the `main` branch on GitHub (`omspradippatil/Amul-Shop`) automatically triggers a Cloudflare Pages build and deployment to **https://shreelaxmiamul.pages.dev**.
