@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | Shree Laxmi Amul Shopiee</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0a4da3" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <style>
+        body { background: #f4f7fb; min-height: 100vh; }
+        .admin-navbar { background: linear-gradient(to right, #0a4da3, #1665c1); }
+        .stat-card { border: none; border-radius: 14px; box-shadow: 0 4px 16px rgba(10, 77, 163, 0.08); }
+        .table-card { border: none; border-radius: 14px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06); }
+        .login-card { max-width: 420px; width: 100%; border: none; border-radius: 16px; box-shadow: 0 12px 32px rgba(10, 77, 163, 0.14); }
+        .msg-cell { max-width: 280px; white-space: pre-wrap; word-break: break-word; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark admin-navbar py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+            <img src="Amul.jpg" alt="Amul Logo" width="40" height="40" class="rounded" />
+            <span>Shree Laxmi Amul Shopiee — Admin</span>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+            <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-house"></i> View Site</a>
+            <button id="logoutBtn" class="btn btn-warning btn-sm d-none"><i class="bi bi-box-arrow-right"></i> Logout</button>
+        </div>
+    </div>
+</nav>
+
+<!-- Login View -->
+<div id="loginView" class="container d-flex align-items-center justify-content-center py-5" style="min-height: 80vh;">
+    <div class="card login-card p-4">
+        <div class="text-center mb-4">
+            <i class="bi bi-shield-lock-fill text-primary fs-1"></i>
+            <h1 class="h4 mt-2 fw-bold">Admin Sign In</h1>
+            <p class="text-muted small mb-0">Manage customer enquiries and contact messages</p>
+        </div>
+        <div id="loginError" class="alert alert-danger d-none py-2 small"></div>
+        <form id="loginForm">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" class="form-control" autocomplete="username" required />
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" autocomplete="current-password" required />
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary w-100">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Dashboard View -->
+<div id="dashboardView" class="container py-4 d-none">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-0">Dashboard</h1>
+            <small class="text-muted">Signed in as <strong id="adminUserLabel"></strong></small>
+        </div>
+        <div class="d-flex gap-2">
+            <input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Search name, phone, message..." style="min-width: 240px;" />
+            <button id="refreshBtn" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+            <button id="exportCsvBtn" class="btn btn-success btn-sm"><i class="bi bi-download"></i> Export CSV</button>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card stat-card p-3">
+                <div class="text-muted small">Total Enquiries</div>
+                <div class="fs-3 fw-bold text-primary" id="statTotalEnquiries">0</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card p-3">
+                <div class="text-muted small">Pending Enquiries</div>
+                <div class="fs-3 fw-bold text-warning" id="statPendingEnquiries">0</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card p-3">
+                <div class="text-muted small">Contact Messages</div>
+                <div class="fs-3 fw-bold text-info" id="statTotalContacts">0</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card p-3">
+                <div class="text-muted small">New Messages</div>
+                <div class="fs-3 fw-bold text-danger" id="statNewContacts">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-pills mb-3" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="enquiries-tab" data-bs-toggle="pill" data-bs-target="#enquiriesPane" type="button" role="tab">
+                <i class="bi bi-bag-check me-1"></i> Product Enquiries
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="contacts-tab" data-bs-toggle="pill" data-bs-target="#contactsPane" type="button" role="tab">
+                <i class="bi bi-envelope me-1"></i> Contact Messages
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="enquiriesPane" role="tabpanel">
+            <div class="card table-card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Customer</th>
+                                <th>Product & Type</th>
+                                <th>Urgency</th>
+                                <th>Message</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="enquiriesBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="contactsPane" role="tabpanel">
+            <div class="card table-card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Customer</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function() {
+    const loginView = document.getElementById('loginView');
+    const dashboardView = document.getElementById('dashboardView');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const searchInput = document.getElementById('searchInput');
+    let state = { contacts: [], enquiries: [] };
+
+    function esc(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function showLogin() {
+        loginView.classList.remove('d-none');
+        dashboardView.classList.add('d-none');
+        logoutBtn.classList.add('d-none');
+    }
+
+    function showDashboard(username) {
+        document.getElementById('adminUserLabel').textContent = username;
+        loginView.classList.add('d-none');
+        dashboardView.classList.remove('d-none');
+        logoutBtn.classList.remove('d-none');
+    }
+
+    async function loadData() {
+        const res = await fetch('/api/admin/data');
+        if (res.status === 401) return showLogin();
+        const data = await res.json();
+        if (!data.success) return;
+        state.contacts = data.contacts || [];
+        state.enquiries = data.enquiries || [];
+        document.getElementById('statTotalEnquiries').textContent = data.stats.totalEnquiries;
+        document.getElementById('statPendingEnquiries').textContent = data.stats.pendingEnquiries;
+        document.getElementById('statTotalContacts').textContent = data.stats.totalContacts;
+        document.getElementById('statNewContacts').textContent = data.stats.newContacts;
+        renderTables();
+    }
+
+    function renderTables() {
+        const q = searchInput.value.trim().toLowerCase();
+        const match = (row) => !q || Object.values(row).some((v) => String(v ?? '').toLowerCase().includes(q));
+
+        const enqRows = state.enquiries.filter(match);
+        document.getElementById('enquiriesBody').innerHTML = enqRows.length
+            ? enqRows.map((e) => `
+                <tr>
+                    <td>${e.id}</td>
+                    <td>
+                        <strong>${esc(e.name)}</strong><br>
+                        <a href="tel:${esc(e.phone)}">${esc(e.phone)}</a> · <span class="text-muted small">${esc(e.preferred_contact)}</span>
+                        ${e.email ? `<br><small class="text-muted">${esc(e.email)}</small>` : ''}
+                    </td>
+                    <td>
+                        <span class="badge bg-primary-subtle text-primary">${esc(e.product_category)}</span>
+                        ${e.product_name ? `<div class="small fw-semibold mt-1">${esc(e.product_name)}</div>` : ''}
+                        <div class="small text-muted">${esc(e.enquiry_type)}</div>
+                    </td>
+                    <td><span class="badge ${e.urgency === 'urgent' ? 'bg-danger' : 'bg-secondary'}">${esc(e.urgency)}</span></td>
+                    <td class="msg-cell small">${esc(e.message)}</td>
+                    <td>
+                        <select class="form-select form-select-sm status-select" data-type="enquiry" data-id="${e.id}">
+                            ${['pending', 'contacted', 'completed'].map((s) => `<option value="${s}" ${e.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="small text-muted">${esc(e.created_at)}</td>
+                    <td><button class="btn btn-outline-danger btn-sm delete-btn" data-type="enquiry" data-id="${e.id}" title="Delete"><i class="bi bi-trash"></i></button></td>
+                </tr>`).join('')
+            : '<tr><td colspan="8" class="text-center text-muted py-4">No enquiries found.</td></tr>';
+
+        const conRows = state.contacts.filter(match);
+        document.getElementById('contactsBody').innerHTML = conRows.length
+            ? conRows.map((c) => `
+                <tr>
+                    <td>${c.id}</td>
+                    <td>
+                        <strong>${esc(c.name)}</strong><br>
+                        <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>
+                        ${c.email ? `<br><small class="text-muted">${esc(c.email)}</small>` : ''}
+                    </td>
+                    <td><span class="badge bg-info-subtle text-dark">${esc(c.subject)}</span></td>
+                    <td class="msg-cell small">${esc(c.message)}</td>
+                    <td>
+                        <select class="form-select form-select-sm status-select" data-type="contact" data-id="${c.id}">
+                            ${['New', 'In Progress', 'Resolved'].map((s) => `<option value="${s}" ${c.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="small text-muted">${esc(c.submitted_at)}</td>
+                    <td><button class="btn btn-outline-danger btn-sm delete-btn" data-type="contact" data-id="${c.id}" title="Delete"><i class="bi bi-trash"></i></button></td>
+                </tr>`).join('')
+            : '<tr><td colspan="7" class="text-center text-muted py-4">No contact messages found.</td></tr>';
+    }
+
+    document.addEventListener('change', async (e) => {
+        if (!e.target.classList.contains('status-select')) return;
+        const { type, id } = e.target.dataset;
+        await fetch('/api/admin/update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type, id: Number(id), action: 'status', status: e.target.value }),
+        });
+        await loadData();
+    });
+
+    document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.delete-btn');
+        if (!btn) return;
+        if (!confirm('Delete this entry?')) return;
+        const { type, id } = btn.dataset;
+        await fetch('/api/admin/update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type, id: Number(id), action: 'delete' }),
+        });
+        await loadData();
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.add('d-none');
+        const btn = document.getElementById('loginSubmitBtn');
+        btn.disabled = true;
+        try {
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: document.getElementById('username').value.trim(),
+                    password: document.getElementById('password').value,
+                }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                loginError.textContent = data.message || 'Invalid credentials.';
+                loginError.classList.remove('d-none');
+                return;
+            }
+            showDashboard(data.username);
+            await loadData();
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+        await fetch('/api/admin/logout', { method: 'POST' });
+        showLogin();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadData);
+    searchInput.addEventListener('input', renderTables);
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const isContacts = document.getElementById('contactsPane').classList.contains('active');
+        const rows = isContacts ? state.contacts : state.enquiries;
+        if (!rows.length) return alert('No data to export.');
+        const headers = Object.keys(rows[0]);
+        const csv = [headers.join(','), ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        a.download = isContacts ? 'contact_messages.csv' : 'product_enquiries.csv';
+        a.click();
+    });
+
+    fetch('/api/admin/me').then(async (r) => {
+        if (!r.ok) return showLogin();
+        const me = await r.json();
+        showDashboard(me.username);
+        await loadData();
+    }).catch(showLogin);
+})();
+</script>
+</body>
+</html>

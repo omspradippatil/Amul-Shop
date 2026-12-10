@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
 
-# Block API endpoints, migrations, and config files from search indexing
+# Block admin panel, API endpoints, migrations, and functions from search indexing
+Disallow: /admin.html
 Disallow: /api/
 Disallow: /migrations/
 Disallow: /functions/
