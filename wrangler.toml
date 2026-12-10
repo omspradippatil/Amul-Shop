@@ -1,0 +1,8 @@
+name = "shreelaxmiamul"
+pages_build_output_dir = "."
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shreelaxmiamul-db"
+database_id = "58e34933-6ab6-4c94-8c20-6ac5b85291a0"
