@@ -27,1287 +27,1020 @@
     <meta name="twitter:image" content="https://shreelaxmiamul.pages.dev/images/iceindex.webp" />
 
     <!-- Mobile / PWA Meta -->
-    <meta name="theme-color" content="#0a4da3" />
+    <meta name="theme-color" content="#1E120D" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="format-detection" content="telephone=no" />
 
-    <!-- Preconnect to CDNs -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preconnect" href="https://unpkg.com" crossorigin />
-
-    <!-- CSS Links -->
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link rel="stylesheet" href="css/common.css" />
-    <link rel="stylesheet" href="css/layouts/header-footer.css" />
-    <link rel="stylesheet" href="css/pages/products.css" />
-    <link rel="stylesheet" href="css/mobile-fixes.css" />
-    <link rel="stylesheet" href="css/animation-fixes.css" />
-    <link rel="stylesheet" href="css/color-fixes.css" />
-    <link rel="stylesheet" href="css/compatibility/infinity-compatibility.css" />
+    <link rel="stylesheet" href="css/atelier-3d.css" />
 
-    
-
-        <script type="application/ld+json">
+    <script type="application/ld+json">
 {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-                {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://shreelaxmiamul.pages.dev/"
-                },
-                {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "Amul Products & Prices | Shree Laxmi Amul Shopiee Store",
-                        "item": "https://shreelaxmiamul.pages.dev/products.html"
-                }
-        ]
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://shreelaxmiamul.pages.dev/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Amul Products & Prices | Shree Laxmi Amul Shopiee Store",
+            "item": "https://shreelaxmiamul.pages.dev/products.html"
+        }
+    ]
 }
     </script>
-
-    <!-- Custom Inline Styles for Header -->
-    <style>
-        .navbar {
-            background: linear-gradient(to right, #0a4da3, #1665c1);
-            padding: 0.8rem 0;
-        }
-        .logo-img {
-            height: 50px;
-            width: auto;
-            margin-right: 10px;
-        }
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: white;
-            font-weight: bold;
-            font-size: 1.25rem;
-            white-space: nowrap;
-        }
-        .shop-name {
-            color: white;
-            font-size: 1.2rem;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
-        }
-
-        @media (max-width: 767.98px) {
-            .logo-img {
-                height: 40px;
-            }
-            .shop-name {
-                font-size: 1rem;
-                max-width: 160px;
-                line-height: 1.2;
-                white-space: normal;
-            }
-        }
-    </style>
 </head>
 <body>
+<a href="#main-content" class="skip-to-content">Skip to content</a>
+<div class="scroll-progress-bar" aria-hidden="true"></div>
+<canvas id="ambient-3d-canvas" aria-hidden="true"></canvas>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Main navigation">
+<header class="atelier-nav-wrap">
     <div class="container">
-        <a class="navbar-brand" href="index.html">
-            <img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" class="logo-img" width="50" height="50" />
-            <span class="shop-name">Shree Laxmi Amul Shopiee</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
-                <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
-                <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
-                <li class="nav-item"><a class="nav-link " href="gallery.html">Gallery</a></li>
-                <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
-                <li class="nav-item"><a class="nav-link " href="enquiry.html">Enquiry</a></li>
-            </ul>
-        </div>
+        <nav class="navbar navbar-expand-lg atelier-navbar" aria-label="Main navigation">
+            <a class="brand-lockup" href="index.html">
+                <span class="brand-logo-frame"><img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" width="44" height="44" /></span>
+                <span>
+                    <span class="brand-title">Shree Laxmi Amul Shopiee</span>
+                    <span class="brand-subtitle">Official Amul Outlet • Est. 2014</span>
+                </span>
+            </a>
+            <button class="navbar-toggler atelier-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-lg-3 align-items-lg-center atelier-nav-links">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html" aria-current="page">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="enquiry.html">Enquiry</a></li>
+                </ul>
+                <div class="mt-3 mt-lg-0">
+                    <a href="enquiry.html" class="nav-cta-btn btn-magnetic"><i class="bi bi-bag-heart"></i><span>Order / Enquire</span></a>
+                </div>
+            </div>
+        </nav>
     </div>
-</nav>
+</header>
 
 <main id="main-content">
+    <section class="page-hero-atelier">
+        <div class="container text-center">
+            <span class="eyebrow-pill hero-reveal"><i class="bi bi-snow2 text-primary"></i> 45+ Authentic Amul Delights</span>
+            <h1 class="page-hero-title hero-reveal">Our Amul Menu &amp; Store Catalog</h1>
+            <p class="text-secondary mx-auto mb-4 hero-reveal" style="max-width: 58ch;">
+                Filter by category, search flavors instantly, or tap any item to check live store stock or request bulk party pricing.
+            </p>
 
-<div class="floating-background">
-    <!-- Ice cream elements will be generated by JavaScript -->
-</div>
+            <div class="atelier-search-box mb-4 hero-reveal">
+                <i class="bi bi-search search-icon"></i>
+                <input type="search" id="productSearchInput" placeholder="Search Kesar Pista, Tricone, Paneer..." aria-label="Search Amul products" />
+            </div>
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-11">
-            <div class="content-card animate__animated animate__fadeIn">
-                <h1 class="text-center mb-4 animate__animated animate__fadeInDown">Our Products</h1>
-                
-                <div class="alert alert-info text-center mb-4 animate__animated animate__fadeIn animate__delay-1s">
-                    <i class="bi bi-info-circle-fill me-2"></i> Note: All products may not be available at all times. Please check with the store for current stock.
-                </div>
-                
-                <!-- Product Categories Tabs -->
-                <ul class="nav nav-pills mb-4 justify-content-center animate__animated animate__fadeIn animate__delay-1s" id="productTabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active mx-1" id="ice-cream-tab" data-bs-toggle="pill" data-bs-target="#ice-cream" type="button" role="tab">
-                            <i class="bi bi-snow2"></i> Ice Creams
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link mx-1" id="butter-cheese-tab" data-bs-toggle="pill" data-bs-target="#butter-cheese" type="button" role="tab">
-                            <i class="bi bi-egg-fried"></i> Butter & Cheese
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link mx-1" id="milk-tab" data-bs-toggle="pill" data-bs-target="#milk" type="button" role="tab">
-                            <i class="bi bi-cup-hot"></i> Milk Products
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link mx-1" id="beverages-tab" data-bs-toggle="pill" data-bs-target="#beverages" type="button" role="tab">
-                            <i class="bi bi-cup-straw"></i> Beverages
-                        </button>
-                    </li>
-                </ul>
-                
-                <!-- Product Content -->
-                <div class="tab-content animate__animated animate__fadeIn animate__delay-2s" id="productTabContent">
-                    <!-- Ice Cream Tab -->
-                    <div class="tab-pane fade show active" id="ice-cream" role="tabpanel">
-                        <!-- Ice Cream Categories -->
-                        <div class="d-flex flex-wrap justify-content-center mb-4">
-                            <button class="btn btn-outline-primary m-1 ice-cream-filter active" data-filter="all">All</button>
-                            <button class="btn btn-outline-primary m-1 ice-cream-filter" data-filter="cups">Cups</button>
-                            <button class="btn btn-outline-primary m-1 ice-cream-filter" data-filter="cones">Cones</button>
-                            <button class="btn btn-outline-primary m-1 ice-cream-filter" data-filter="family">Family Packs</button>
-                            <button class="btn btn-outline-primary m-1 ice-cream-filter" data-filter="bars">Ice Cream Bars</button>
-                            <button class="btn btn-outline-primary m-1 ice-cream-filter" data-filter="novelty">Novelties</button>
-                        </div>
-                        
-                        <!-- Ice Cream Products -->
-                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
-                            <!-- Cup Products -->
-                            <div class="col ice-cream-item cups">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul-Cup-Vanilla-Royale.jpg" class="card-img-top p-3" alt="Vanilla Ice Cream" loading="lazy" style="height: 200px; object-fit: contain;">
-                                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">Bestseller</span>
-                                    </div>
-                                    <div class="card-body d-flex flex-column">
-                                        <h2 class="card-title h5">Vanilla Ice Cream</h2>
-                                        <p class="card-text flex-grow-1">Rich and creamy vanilla ice cream made with the finest ingredients.</p>
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <span class="price fw-bold">₹25 - ₹160</span>
-                                        </div>
-                                        <div class="text-center mt-auto">
-                                            <a href="enquiry.html?product=Vanilla Ice Cream&size=100ml/500ml&price=₹25 - ₹160&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item cups">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Chocolate Ice Cream.jpg" class="card-img-top p-3" alt="Chocolate Ice Cream" loading="lazy" style="height: 200px; object-fit: contain;">
-                                    <div class="card-body d-flex flex-column">
-                                        <h2 class="card-title h5">Chocolate Ice Cream</h2>
-                                        <p class="card-text flex-grow-1">Creamy chocolate ice cream made with real cocoa for rich flavor.</p>
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <span class="price fw-bold">₹30 - ₹180</span>
-                                        </div>
-                                        <div class="text-center mt-auto">
-                                            <a href="enquiry.html?product=Chocolate Ice Cream&size=100ml/500ml&price=₹30 - ₹180&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item cups">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Butterscotch Ice Cream.jpg" class="card-img-top p-3" alt="Butterscotch Ice Cream" loading="lazy" style="height: 200px; object-fit: contain;">
-                                    <div class="card-body d-flex flex-column">
-                                        <h2 class="card-title h5">Butterscotch Ice Cream</h2>
-                                        <p class="card-text flex-grow-1">Creamy butterscotch flavored ice cream with caramel swirls.</p>
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <span class="price fw-bold">₹30 - ₹180</span>
-                                        </div>
-                                        <div class="text-center mt-auto">
-                                            <a href="enquiry.html?product=Butterscotch Ice Cream&size=100ml/500ml&price=₹30 - ₹180&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Cone Products -->
-                            <div class="col ice-cream-item cones">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Chocolate Cone.jpg" class="card-img-top p-3" alt="Chocolate Cone" loading="lazy">
-                                        <span class="badge bg-primary position-absolute top-0 end-0 m-2">Popular</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Chocolate Cone</h2>
-                                        <p class="card-text">Delicious chocolate ice cream in a crispy wafer cone with chocolate sauce.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">120ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹40</span>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <a href="enquiry.html?product=Chocolate Cone&size=120ml&price=₹40&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item cones">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Butterscotch Cone.jpg" class="card-img-top p-3" alt="Butterscotch Cone" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Butterscotch Cone</h2>
-                                        <p class="card-text">Creamy butterscotch ice cream in a crunchy wafer cone with butterscotch pieces.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">120ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹40</span>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <a href="enquiry.html?product=Butterscotch Cone&size=120ml&price=₹40&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Family Pack Products -->
-                            <div class="col ice-cream-item family">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Rajbhog Ice Cream.jpg" class="card-img-top p-3" alt="Rajbhog Ice Cream" loading="lazy">
-                                        <span class="badge bg-success position-absolute top-0 end-0 m-2">New</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Rajbhog Ice Cream</h2>
-                                        <p class="card-text">Royal Indian dessert-inspired ice cream with saffron and dry fruits.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹220</span>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <a href="enquiry.html?product=Rajbhog Ice Cream&size=1L&price=₹220&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item family">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Kesar Pista Ice Cream.jpg" class="card-img-top p-3" alt="Kesar Pista Ice Cream" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Kesar Pista Ice Cream</h2>
-                                        <p class="card-text">Rich saffron ice cream with chunks of pistachios, a perfect Indian dessert.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹230</span>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <a href="enquiry.html?product=Kesar Pista Ice Cream&size=1L&price=₹230&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Ice Cream Bars -->
-                            <div class="col ice-cream-item bars">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Chocobar.jpg" class="card-img-top p-3" alt="Chocolate Bar" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Chocobar</h2>
-                                        <p class="card-text">Classic vanilla ice cream coated with rich chocolate, on a wooden stick.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">60ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹30</span>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <a href="enquiry.html?product=Chocobar&size=60ml&price=₹30&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item bars">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Almond Bar.jpg" class="card-img-top p-3" alt="Almond Bar" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Almond Bar</h2>
-                                        <p class="card-text">Premium vanilla ice cream coated with chocolate and crunchy almonds.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">75ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹50</span>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <a href="enquiry.html?product=Almond Bar&size=75ml&price=₹50&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Additional Cup Products -->
-                            <div class="col ice-cream-item cups">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Strawberry Ice Cream.jpg" class="card-img-top p-3" alt="Strawberry Ice Cream" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Strawberry Ice Cream</h2>
-                                        <p class="card-text">Delicious strawberry flavored ice cream with real fruit pieces.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">100ml</span>
-                                                <span class="badge bg-light text-dark">500ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹30 - ₹180</span>
-                                        </div>
-                                    <div class="text-center mt-3">
-                                            <a href="enquiry.html?product=Strawberry Ice Cream&size=100ml&price=₹30&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item cups">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Black Currant Ice Cream.jpg" class="card-img-top p-3" alt="Black Currant Ice Cream" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Black Currant Ice Cream</h2>
-                                        <p class="card-text">Rich and fruity black currant ice cream, a perfect dessert.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">100ml</span>
-                                                <span class="badge bg-light text-dark">500ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹35 - ₹190</span>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <a href="enquiry.html?product=Black Currant Ice Cream&size=75ml&price=₹50&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Additional Cone Products -->
-                            <div class="col ice-cream-item cones">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Strawberry Cone.jpg" class="card-img-top p-3" alt="Strawberry Cone" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Strawberry Cone</h2>
-                                        <p class="card-text">Sweet strawberry ice cream in a crispy wafer cone.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">120ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹40</span>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <a href="enquiry.html?product=Strawberry Cone&size=120ml&price=₹40&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item cones">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Tricone.jpg" class="card-img-top p-3" alt="Tricone" loading="lazy">
-                                        <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">Special</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Tricone</h2>
-                                        <p class="card-text">Triple delight with three flavors - vanilla, strawberry & chocolate in one cone.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">120ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹50</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Tricone&size=120ml&price=₹50&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Additional Family Pack Products -->
-                            <div class="col ice-cream-item family">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Chocolate Chip Ice Cream.jpg" class="card-img-top p-3" alt="Chocolate Chip Ice Cream" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Chocolate Chip Ice Cream</h2>
-                                        <p class="card-text">Creamy vanilla ice cream loaded with chocolate chips.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹220</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Chocolate Chip Ice Cream&size=1L&price=₹220&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item family">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Tutti Frutti Ice Cream.jpg" class="card-img-top p-3" alt="Tutti Frutti Ice Cream" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Tutti Frutti Ice Cream</h2>
-                                        <p class="card-text">Delicious ice cream with colorful candied fruits, a children's favorite.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹210</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Tutti Frutti Ice Cream&size=1L&price=₹210&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Additional Ice Cream Bars -->
-                            <div class="col ice-cream-item bars">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Orange Bar.jpg" class="card-img-top p-3" alt="Orange Bar" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Orange Bar</h2>
-                                        <p class="card-text">Refreshing orange-flavored ice candy, perfect for summer.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">60ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹20</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Orange Bar&size=60ml&price=₹20&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item bars">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Chocolate Royale.jpg" class="card-img-top p-3" alt="King Cone" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Chocolate Royale</h2>
-                                        <p class="card-text">Premium chocolate bar with rich cocoa coating and creamy chocolate inside.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">80ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹60</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Chocolate Royale&size=80ml&price=₹60&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Novelty Ice Creams -->
-                            <div class="col ice-cream-item novelty">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Ice Cream Sandwich.jpg" class="card-img-top p-3" alt="Ice Cream Sandwich" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Ice Cream Sandwich</h2>
-                                        <p class="card-text">Vanilla ice cream sandwiched between two chocolate biscuits.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">90ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹35</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Ice Cream Sandwich&size=90ml&price=₹35&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col ice-cream-item novelty">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Ice Cream Cake.jpg" class="card-img-top p-3" alt="Ice Cream Cake" loading="lazy" style="height: 200px; object-fit: contain;">
-                                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">Special Order</span>
-                                    </div>
-                                    <div class="card-body d-flex flex-column">
-                                        <h2 class="card-title h5">Ice Cream Cake</h2>
-                                        <p class="card-text flex-grow-1">Celebration cake made with layers of premium ice cream. Pre-order required.</p>
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <span class="price fw-bold">₹450 - ₹850</span>
-                                        </div>
-                                        <div class="text-center mt-auto">
-                                            <a href="enquiry.html?product=Ice Cream Cake&size=500g/1kg&price=₹450 - ₹850&category=ice-cream" class="btn btn-primary btn-sm w-100">
-                                                <i class="bi bi-question-circle me-1"></i> Enquire
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Butter & Cheese Tab -->
-                    <div class="tab-pane fade" id="butter-cheese" role="tabpanel">
-                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
-                            <!-- Butter Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Butter.jpg" class="card-img-top p-3" alt="Amul Butter" loading="lazy">
-                                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">Popular</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Butter</h2>
-                                        <p class="card-text">The iconic Amul Butter, perfect for spreading on bread, toast or paratha.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">100g</span>
-                                                <span class="badge bg-light text-dark">500g</span>
-                                            </div>
-                                            <span class="price fw-bold">₹55 - ₹245</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Butter&size=100g/500g&price=₹55 - ₹245&category=butter-cheese" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Cheese Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Cheese Block.jpg" class="card-img-top p-3" alt="Cheese Block" loading="lazy">
-                                        <span class="badge bg-primary position-absolute top-0 end-0 m-2">Bestseller</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Cheese Block</h2>
-                                        <p class="card-text">Processed cheese block, perfect for sandwiches, toast and cooking.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200g</span>
-                                                <span class="badge bg-light text-dark">500g</span>
-                                            </div>
-                                            <span class="price fw-bold">₹115 - ₹265</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Cheese Block&size=200g/500g&price=₹115 - ₹265&category=butter-cheese" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Amul Cheese Slices.jpg" class="card-img-top p-3" alt="Cheese Slices" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Cheese Slices</h2>
-                                        <p class="card-text">Individually wrapped cheese slices perfect for burgers and sandwiches.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">100g (5 slices)</span>
-                                                <span class="badge bg-light text-dark">200g (10 slices)</span>
-                                            </div>
-                                            <span class="price fw-bold">₹65 - ₹125</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Cheese Slices&size=5 or 10 slices&price=₹65 - ₹125&category=butter-cheese" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Amul Cheese Spread.jpg" class="card-img-top p-3" alt="Cheese Spread" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Cheese Spread</h2>
-                                        <p class="card-text">Creamy cheese spread, perfect for bread, crackers and sandwiches.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200g</span>
-                                            </div>
-                                            <span class="price fw-bold">₹90</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Cheese Spread&size=200g&price=₹90&category=butter-cheese" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Additional Butter Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Amul Lite Butter.jpg" class="card-img-top p-3" alt="Amul Lite Butter" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Lite Butter</h2>
-                                        <p class="card-text">Low-fat butter spread with 25% less fat than regular butter.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">100g</span>
-                                                <span class="badge bg-light text-dark">500g</span>
-                                            </div>
-                                            <span class="price fw-bold">₹50 - ₹235</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Lite Butter&price=₹50 - ₹235&category=butter-cheese" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Additional Cheese Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Mozzarella Cheese.jpg" class="card-img-top p-3" alt="Mozzarella Cheese" loading="lazy">
-                                        <span class="badge bg-success position-absolute top-0 end-0 m-2">Popular</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Mozzarella Cheese</h2>
-                                        <p class="card-text">Ideal for pizzas, pastas and other Italian dishes.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200g</span>
-                                                <span class="badge bg-light text-dark">1kg</span>
-                                            </div>
-                                            <span class="price fw-bold">₹130 - ₹580</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Mozzarella Cheese&category=butter-cheese" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Pizza Cheese.jpg" class="card-img-top p-3" alt="Pizza Cheese" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Pizza Cheese</h2>
-                                        <p class="card-text">Special blend of cheese perfect for homemade pizzas.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200g</span>
-                                                <span class="badge bg-light text-dark">500g</span>
-                                            </div>
-                                            <span class="price fw-bold">₹125 - ₹290</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Pizza Cheese&category=butter-cheese" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Paneer Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Paneer.jpg" class="card-img-top p-3" alt="Amul Paneer" loading="lazy">
-                                        <span class="badge bg-primary position-absolute top-0 end-0 m-2">Essential</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Paneer</h2>
-                                        <p class="card-text">Fresh and soft cottage cheese, ideal for Indian recipes.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200g</span>
-                                                <span class="badge bg-light text-dark">500g</span>
-                                                <span class="badge bg-light text-dark">1kg</span>
-                                            </div>
-                                            <span class="price fw-bold">₹80 - ₹340</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Paneer&category=butter-cheese" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Malai Paneer.jpg" class="card-img-top p-3" alt="Malai Paneer" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Malai Paneer</h2>
-                                        <p class="card-text">Premium paneer with higher fat content for richer taste.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200g</span>
-                                            </div>
-                                            <span class="price fw-bold">₹90</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Malai Paneer&category=butter-cheese" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Milk Products Tab -->
-                    <div class="tab-pane fade" id="milk" role="tabpanel">
-                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
-                            <!-- Milk Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Gold Milk.jpg" class="card-img-top p-3" alt="Amul Gold Milk" loading="lazy">
-                                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">Essential</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Gold Milk</h2>
-                                        <p class="card-text">Full cream milk with 4.5% fat and 8.5% SNF content.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">500ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹33 - ₹65</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Gold Milk&size=500ml/1L&price=₹33 - ₹65&category=milk" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Taaza Milk.jpg" class="card-img-top p-3" alt="Amul Taaza Milk" loading="lazy">
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Taaza Milk</h2>
-                                        <p class="card-text">Toned milk with 3% fat and 8.5% SNF content.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">500ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹25 - ₹49</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Taaza Milk&size=500ml/1L&price=₹25 - ₹49&category=milk" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Kadhai Dudh.jpg" class="card-img-top p-3" alt="Amul Kadhai Dudh" loading="lazy">
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Kadhai Dudh</h2>
-                                        <p class="card-text">Traditional milk with the goodness of saffron, cardamom and other spices.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹30</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Kadhai Dudh&size=200ml&price=₹30&category=milk" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Yogurt Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Masti Dahi.jpg" class="card-img-top p-3" alt="Amul Dahi" loading="lazy">
-                                        <span class="badge bg-primary position-absolute top-0 end-0 m-2">Daily Essential</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Masti Dahi</h2>
-                                        <p class="card-text">Fresh curd made from pasteurized milk, rich in protein and calcium.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200g</span>
-                                                <span class="badge bg-light text-dark">400g</span>
-                                                <span class="badge bg-light text-dark">1kg</span>
-                                            </div>
-                                            <span class="price fw-bold">₹25 - ₹95</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Masti Dahi&size=200g/400g/1kg&price=₹25 - ₹95&category=milk" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Additional Milk Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Slim & Trim Milk.jpg" class="card-img-top p-3" alt="Slim & Trim Milk" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Slim & Trim Milk</h2>
-                                        <p class="card-text">Double toned milk with only 0.5% fat, ideal for weight watchers.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">500ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹22 - ₹44</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Slim & Trim Milk&size=500ml/1L&price=₹22 - ₹44&category=milk" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Amul Shakti Milk.jpg" class="card-img-top p-3" alt="Amul Shakti Milk" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Shakti Milk</h2>
-                                        <p class="card-text">Toned milk enriched with vitamins A & D for better nutrition.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">500ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹27 - ₹53</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Shakti Milk&size=500ml/1L&price=₹27 - ₹53&category=milk" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Ghee Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Pure Ghee.jpg" class="card-img-top p-3" alt="Amul Pure Ghee" loading="lazy">
-                                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">Bestseller</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Pure Ghee</h2>
-                                        <p class="card-text">Pure clarified butter made from fresh cream, ideal for Indian cooking.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                                <span class="badge bg-light text-dark">500ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹120 - ₹550</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Pure Ghee&size=200ml/500ml/1L&price=₹120 - ₹550&category=milk" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Amul Mithai Mate.jpg" class="card-img-top p-3" alt="Amul Mithai Mate" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Mithai Mate</h2>
-                                        <p class="card-text">Sweetened condensed milk, perfect for desserts and sweets.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200g</span>
-                                                <span class="badge bg-light text-dark">400g</span>
-                                            </div>
-                                            <span class="price fw-bold">₹65 - ₹125</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Mithai Mate&size=200g/400g&price=₹65 - ₹125&category=milk" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Beverages Tab -->
-                    <div class="tab-pane fade" id="beverages" role="tabpanel">
-                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
-                            <!-- Beverages Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Lassi.jpg" class="card-img-top p-3" alt="Amul Lassi" loading="lazy">
-                                        <span class="badge bg-success position-absolute top-0 end-0 m-2">Refreshing</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Lassi</h2>
-                                        <p class="card-text">Traditional yogurt-based drink, available in sweet and mango flavors.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹20 - ₹80</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Lassi&size=200ml/1L&price=₹20 - ₹80&category=beverages" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Chaas.jpg" class="card-img-top p-3" alt="Amul Chaas" loading="lazy">
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Chaas</h2>
-                                        <p class="card-text">Refreshing buttermilk with spices, perfect for hot summer days.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹15 - ₹65</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Chaas&size=200ml/1L&price=₹15 - ₹65&category=beverages" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Kool.jpg" class="card-img-top p-3" alt="Amul Kool" loading="lazy">
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Kool</h2>
-                                        <p class="card-text">Refreshing milk-based drink available in various flavors like chocolate, coffee, and more.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹25</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Kool&size=200ml&price=₹25&category=beverages" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Additional Lassi Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Mango Lassi.jpg" class="card-img-top p-3" alt="Amul Mango Lassi" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Mango Lassi</h2>
-                                        <p class="card-text">Refreshing yogurt drink with real mango pulp and sweeteners.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹25 - ₹90</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Mango Lassi&size=200ml/1L&price=₹25 - ₹90&category=beverages" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <img src="images/Rose Lassi.jpg" class="card-img-top p-3" alt="Amul Rose Lassi" loading="lazy">
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Rose Lassi</h2>
-                                        <p class="card-text">Traditional lassi with rose flavor, refreshing and delicious.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹20 - ₹85</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Rose Lassi&size=200ml/1L&price=₹20 - ₹85&category=beverages" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Amul Kool Products -->
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Kool Chocolate.jpg" class="card-img-top p-3" alt="Amul Kool Chocolate" loading="lazy">
-                                        <span class="badge bg-primary position-absolute top-0 end-0 m-2">Popular</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Kool Chocolate</h2>
-                                        <p class="card-text">Refreshing chocolate flavored milk, perfect for a quick energy boost.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                                <span class="badge bg-light text-dark">1L</span>
-                                            </div>
-                                            <span class="price fw-bold">₹25 - ₹90</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Kool Chocolate&size=200ml/1L&price=₹25 - ₹90&category=beverages" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Kool Cafe.jpg" class="card-img-top p-3" alt="Amul Kool Cafe" loading="lazy">
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Kool Cafe</h2>
-                                        <p class="card-text">Coffee flavored milk drink, perfect for coffee lovers on the go.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹25</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Kool Cafe&size=200ml&price=₹25&category=beverages" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Kool Kesar.jpg" class="card-img-top p-3" alt="Amul Kool Kesar" loading="lazy">
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Kool Kesar</h2>
-                                        <p class="card-text">Saffron flavored milk drink, with the royal taste of kesar.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹25</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Kool Kesar&size=200ml&price=₹25&category=beverages" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col">
-                                <div class="card h-100 product-card animate-hover">
-                                    <div class="position-relative">
-                                        <img src="images/Amul Kool Elaichi.jpg" class="card-img-top p-3" alt="Amul Kool Elaichi" loading="lazy">
-                                    </div>
-                                    <div class="card-body">
-                                        <h2 class="card-title h5">Amul Kool Elaichi</h2>
-                                        <p class="card-text">Cardamom flavored milk drink, refreshing and aromatic.</p>
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="sizes">
-                                                <span class="badge bg-light text-dark">200ml</span>
-                                            </div>
-                                            <span class="price fw-bold">₹25</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-3">
-                                        <a href="enquiry.html?product=Amul Kool Elaichi&size=200ml&price=₹25&category=beverages" class="btn btn-primary btn-sm w-100">
-                                            <i class="bi bi-question-circle me-1"></i> Enquire
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Product Availability Notice -->
-                <div class="alert alert-warning mt-4 text-center animate__animated animate__fadeIn animate__delay-3s">
-                    <h2 class="h5"><i class="bi bi-exclamation-triangle me-2"></i> Please Note</h2>
-                    <p class="mb-2">Product availability may vary. For specific inquiries or to check stock, please contact us at <strong>+91-9890377098</strong>.</p>
-                    <a href="enquiry.html" class="btn btn-primary mt-2">
-                        <i class="bi bi-question-circle me-2"></i> Submit Product Enquiry
-                    </a>
-                </div>
+            <!-- Main Category Pills -->
+            <div class="atelier-pills mb-3 hero-reveal" role="tablist" aria-label="Product categories">
+                <button type="button" class="atelier-filter-btn active" data-cat-filter="all">
+                    <i class="bi bi-grid-fill"></i> All Products (45)
+                </button>
+                <button type="button" class="atelier-filter-btn" data-cat-filter="ice-cream" id="ice-cream">
+                    <i class="bi bi-snow2"></i> Ice Creams (19)
+                </button>
+                <button type="button" class="atelier-filter-btn" data-cat-filter="butter-cheese" id="butter-cheese">
+                    <i class="bi bi-grid-1x2-fill"></i> Butter &amp; Cheese (9)
+                </button>
+                <button type="button" class="atelier-filter-btn" data-cat-filter="milk" id="milk">
+                    <i class="bi bi-droplet-fill"></i> Milk Products (8)
+                </button>
+                <button type="button" class="atelier-filter-btn" data-cat-filter="beverages" id="beverages">
+                    <i class="bi bi-cup-straw"></i> Beverages (9)
+                </button>
+            </div>
+
+            <!-- Ice Cream Sub-Filters -->
+            <div class="atelier-pills hero-reveal" id="iceCreamSubFilters" aria-label="Ice cream style filter">
+                <button type="button" class="atelier-filter-btn py-1 px-3 small active" data-subcat-filter="all">All Ice Creams</button>
+                <button type="button" class="atelier-filter-btn py-1 px-3 small" data-subcat-filter="cups">Cups</button>
+                <button type="button" class="atelier-filter-btn py-1 px-3 small" data-subcat-filter="cones">Cones</button>
+                <button type="button" class="atelier-filter-btn py-1 px-3 small" data-subcat-filter="family">Family Tubs</button>
+                <button type="button" class="atelier-filter-btn py-1 px-3 small" data-subcat-filter="bars">Bars</button>
+                <button type="button" class="atelier-filter-btn py-1 px-3 small" data-subcat-filter="novelty">Sandwich &amp; Cakes</button>
             </div>
         </div>
-    </div>
-</div>
+    </section>
 
+    <section class="section-atelier pt-4">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <p class="small text-secondary mb-0" id="productResultCount">Showing all 45 authentic Amul products</p>
+                <span class="small font-mono-tag text-muted"><i class="bi bi-info-circle me-1"></i> Stock updates daily at store</span>
+            </div>
 
-</main> <!-- Close main content -->
-
-<!-- Footer -->
-<footer class="mt-5 py-5 footer">
-    <!-- Footer decorative elements -->
-    <div class="footer-decoration footer-circle-1"></div>
-    <div class="footer-decoration footer-circle-2"></div>
-    <div class="footer-decoration footer-dots"></div>
-    
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-4 mb-4">
-                <div class="footer-brand">
-                    <img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" class="footer-logo" width="40" height="40" loading="lazy">
-                    <h2 class="text-white mb-0 h5" style="font-size:1.25rem;">Shree Laxmi Amul Shopiee</h2>
-                </div>
-                <p class="text-white-50 mb-4">Your one-stop destination for all authentic Amul products. Serving the freshest dairy products since 2014.</p>
-                
-                <!-- Social icons with enhanced styling -->
-                <div class="social-icons">
-                    <a href="https://www.facebook.com/share/16Y5YfVZGN/?mibextid=qi2Omg" class="social-icon" title="Facebook" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
-                    <a href="https://wa.me/919890377098" class="social-icon" title="WhatsApp" aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
-                </div>
-                
-                <!-- Awards section -->
-                <div class="footer-awards mt-4">
-                    <div class="award-item">
-                        <div class="award-icon"><i class="bi bi-award"></i></div>
-                        <div class="award-text">
-                            <a href="gallery.html#certification" class="text-white text-decoration-none" style="cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.color='#ffc107'" onmouseout="this.style.color='white'">
-                                FSSAI Certified
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="productsGrid">
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="cups" data-search="vanilla ice cream rich and creamy vanilla ice cream made with the finest ingredients. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Bestseller</span>
+                            <img src="images/Amul-Cup-Vanilla-Royale.jpg" alt="Vanilla Ice Cream" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Vanilla Ice Cream</h2>
+                            <p class="product-card-desc">Rich and creamy vanilla ice cream made with the finest ingredients.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">100ml/500ml</span>
+                                <span class="product-price-chip">₹25 - ₹160</span>
+                            </div>
+                            <a href="enquiry.html?product=Vanilla Ice Cream&amp;size=100ml/500ml&amp;price=₹25 - ₹160&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
                             </a>
                         </div>
-                    </div>
-                    <div class="award-item">
-                        <div class="award-icon"><i class="bi bi-shield-check"></i></div>
-                        <div class="award-text">
-                            <a href="products.html" class="text-white text-decoration-none" style="cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.color='#ffc107'" onmouseout="this.style.color='white'">
-                                Authentic Products
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="cups" data-search="chocolate ice cream creamy chocolate ice cream made with real cocoa for rich flavor. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Chocolate Ice Cream.jpg" alt="Chocolate Ice Cream" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Chocolate Ice Cream</h2>
+                            <p class="product-card-desc">Creamy chocolate ice cream made with real cocoa for rich flavor.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">100ml/500ml</span>
+                                <span class="product-price-chip">₹30 - ₹180</span>
+                            </div>
+                            <a href="enquiry.html?product=Chocolate Ice Cream&amp;size=100ml/500ml&amp;price=₹30 - ₹180&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
                             </a>
                         </div>
-                    </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="cups" data-search="butterscotch ice cream creamy butterscotch flavored ice cream with caramel swirls. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Butterscotch Ice Cream.jpg" alt="Butterscotch Ice Cream" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Butterscotch Ice Cream</h2>
+                            <p class="product-card-desc">Creamy butterscotch flavored ice cream with caramel swirls.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">100ml/500ml</span>
+                                <span class="product-price-chip">₹30 - ₹180</span>
+                            </div>
+                            <a href="enquiry.html?product=Butterscotch Ice Cream&amp;size=100ml/500ml&amp;price=₹30 - ₹180&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="cones" data-search="chocolate cone delicious chocolate ice cream in a crispy wafer cone with chocolate sauce. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Popular</span>
+                            <img src="images/Chocolate Cone.jpg" alt="Chocolate Cone" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Chocolate Cone</h2>
+                            <p class="product-card-desc">Delicious chocolate ice cream in a crispy wafer cone with chocolate sauce.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">120ml</span>
+                                <span class="product-price-chip">₹40</span>
+                            </div>
+                            <a href="enquiry.html?product=Chocolate Cone&amp;size=120ml&amp;price=₹40&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="cones" data-search="butterscotch cone creamy butterscotch ice cream in a crunchy wafer cone with butterscotch pieces. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Butterscotch Cone.jpg" alt="Butterscotch Cone" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Butterscotch Cone</h2>
+                            <p class="product-card-desc">Creamy butterscotch ice cream in a crunchy wafer cone with butterscotch pieces.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">120ml</span>
+                                <span class="product-price-chip">₹40</span>
+                            </div>
+                            <a href="enquiry.html?product=Butterscotch Cone&amp;size=120ml&amp;price=₹40&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="family" data-search="rajbhog ice cream royal indian dessert-inspired ice cream with saffron and dry fruits. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">New</span>
+                            <img src="images/Rajbhog Ice Cream.jpg" alt="Rajbhog Ice Cream" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Rajbhog Ice Cream</h2>
+                            <p class="product-card-desc">Royal Indian dessert-inspired ice cream with saffron and dry fruits.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">1L</span>
+                                <span class="product-price-chip">₹220</span>
+                            </div>
+                            <a href="enquiry.html?product=Rajbhog Ice Cream&amp;size=1L&amp;price=₹220&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="family" data-search="kesar pista ice cream rich saffron ice cream with chunks of pistachios, a perfect indian dessert. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Kesar Pista Ice Cream.jpg" alt="Kesar Pista Ice Cream" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Kesar Pista Ice Cream</h2>
+                            <p class="product-card-desc">Rich saffron ice cream with chunks of pistachios, a perfect Indian dessert.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">1L</span>
+                                <span class="product-price-chip">₹230</span>
+                            </div>
+                            <a href="enquiry.html?product=Kesar Pista Ice Cream&amp;size=1L&amp;price=₹230&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="bars" data-search="chocobar classic vanilla ice cream coated with rich chocolate, on a wooden stick. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Chocobar.jpg" alt="Chocobar" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Chocobar</h2>
+                            <p class="product-card-desc">Classic vanilla ice cream coated with rich chocolate, on a wooden stick.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">60ml</span>
+                                <span class="product-price-chip">₹30</span>
+                            </div>
+                            <a href="enquiry.html?product=Chocobar&amp;size=60ml&amp;price=₹30&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="bars" data-search="almond bar premium vanilla ice cream coated with chocolate and crunchy almonds. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Almond Bar.jpg" alt="Almond Bar" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Almond Bar</h2>
+                            <p class="product-card-desc">Premium vanilla ice cream coated with chocolate and crunchy almonds.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">75ml</span>
+                                <span class="product-price-chip">₹50</span>
+                            </div>
+                            <a href="enquiry.html?product=Almond Bar&amp;size=75ml&amp;price=₹50&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="cups" data-search="strawberry ice cream delicious strawberry flavored ice cream with real fruit pieces. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Strawberry Ice Cream.jpg" alt="Strawberry Ice Cream" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Strawberry Ice Cream</h2>
+                            <p class="product-card-desc">Delicious strawberry flavored ice cream with real fruit pieces.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">100ml</span>
+                                <span class="product-price-chip">₹30 - ₹180</span>
+                            </div>
+                            <a href="enquiry.html?product=Strawberry Ice Cream&amp;size=100ml&amp;price=₹30&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="cups" data-search="black currant ice cream rich and fruity black currant ice cream, a perfect dessert. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">100ml</span>
+                            <img src="images/Black Currant Ice Cream.jpg" alt="Black Currant Ice Cream" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Black Currant Ice Cream</h2>
+                            <p class="product-card-desc">Rich and fruity black currant ice cream, a perfect dessert.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">75ml</span>
+                                <span class="product-price-chip">₹35 - ₹190</span>
+                            </div>
+                            <a href="enquiry.html?product=Black Currant Ice Cream&amp;size=75ml&amp;price=₹50&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="cones" data-search="strawberry cone sweet strawberry ice cream in a crispy wafer cone. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Strawberry Cone.jpg" alt="Strawberry Cone" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Strawberry Cone</h2>
+                            <p class="product-card-desc">Sweet strawberry ice cream in a crispy wafer cone.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">120ml</span>
+                                <span class="product-price-chip">₹40</span>
+                            </div>
+                            <a href="enquiry.html?product=Strawberry Cone&amp;size=120ml&amp;price=₹40&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="cones" data-search="tricone triple delight with three flavors - vanilla, strawberry &amp; chocolate in one cone. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Special</span>
+                            <img src="images/Tricone.jpg" alt="Tricone" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Tricone</h2>
+                            <p class="product-card-desc">Triple delight with three flavors - vanilla, strawberry &amp; chocolate in one cone.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">120ml</span>
+                                <span class="product-price-chip">₹50</span>
+                            </div>
+                            <a href="enquiry.html?product=Tricone&amp;size=120ml&amp;price=₹50&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="family" data-search="chocolate chip ice cream creamy vanilla ice cream loaded with chocolate chips. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Chocolate Chip Ice Cream.jpg" alt="Chocolate Chip Ice Cream" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Chocolate Chip Ice Cream</h2>
+                            <p class="product-card-desc">Creamy vanilla ice cream loaded with chocolate chips.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">1L</span>
+                                <span class="product-price-chip">₹220</span>
+                            </div>
+                            <a href="enquiry.html?product=Chocolate Chip Ice Cream&amp;size=1L&amp;price=₹220&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="family" data-search="tutti frutti ice cream delicious ice cream with colorful candied fruits, a children&#x27;s favorite. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Tutti Frutti Ice Cream.jpg" alt="Tutti Frutti Ice Cream" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Tutti Frutti Ice Cream</h2>
+                            <p class="product-card-desc">Delicious ice cream with colorful candied fruits, a children&#x27;s favorite.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">1L</span>
+                                <span class="product-price-chip">₹210</span>
+                            </div>
+                            <a href="enquiry.html?product=Tutti Frutti Ice Cream&amp;size=1L&amp;price=₹210&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="bars" data-search="orange bar refreshing orange-flavored ice candy, perfect for summer. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Orange Bar.jpg" alt="Orange Bar" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Orange Bar</h2>
+                            <p class="product-card-desc">Refreshing orange-flavored ice candy, perfect for summer.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">60ml</span>
+                                <span class="product-price-chip">₹20</span>
+                            </div>
+                            <a href="enquiry.html?product=Orange Bar&amp;size=60ml&amp;price=₹20&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="bars" data-search="chocolate royale premium chocolate bar with rich cocoa coating and creamy chocolate inside. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Chocolate Royale.jpg" alt="Chocolate Royale" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Chocolate Royale</h2>
+                            <p class="product-card-desc">Premium chocolate bar with rich cocoa coating and creamy chocolate inside.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">80ml</span>
+                                <span class="product-price-chip">₹60</span>
+                            </div>
+                            <a href="enquiry.html?product=Chocolate Royale&amp;size=80ml&amp;price=₹60&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="novelty" data-search="ice cream sandwich vanilla ice cream sandwiched between two chocolate biscuits. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Ice Creams</span>
+                            <img src="images/Ice Cream Sandwich.jpg" alt="Ice Cream Sandwich" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Ice Cream Sandwich</h2>
+                            <p class="product-card-desc">Vanilla ice cream sandwiched between two chocolate biscuits.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">90ml</span>
+                                <span class="product-price-chip">₹35</span>
+                            </div>
+                            <a href="enquiry.html?product=Ice Cream Sandwich&amp;size=90ml&amp;price=₹35&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="ice-cream" data-subcat="novelty" data-search="ice cream cake celebration cake made with layers of premium ice cream. pre-order required. ice creams &amp; desserts">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-crimson">Special Order</span>
+                            <img src="images/Ice Cream Cake.jpg" alt="Ice Cream Cake" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Ice Cream Cake</h2>
+                            <p class="product-card-desc">Celebration cake made with layers of premium ice cream. Pre-order required.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">500g/1kg</span>
+                                <span class="product-price-chip">₹450 - ₹850</span>
+                            </div>
+                            <a href="enquiry.html?product=Ice Cream Cake&amp;size=500g/1kg&amp;price=₹450 - ₹850&amp;category=ice-cream" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="butter-cheese" data-search="amul butter the iconic amul butter, perfect for spreading on bread, toast or paratha. butter, cheese &amp; paneer">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-gold">Popular</span>
+                            <img src="images/Amul Butter.jpg" alt="Amul Butter" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Butter</h2>
+                            <p class="product-card-desc">The iconic Amul Butter, perfect for spreading on bread, toast or paratha.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">100g/500g</span>
+                                <span class="product-price-chip">₹55 - ₹245</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Butter&amp;size=100g/500g&amp;price=₹55 - ₹245&amp;category=butter-cheese" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="butter-cheese" data-search="amul cheese block processed cheese block, perfect for sandwiches, toast and cooking. butter, cheese &amp; paneer">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-gold">Bestseller</span>
+                            <img src="images/Amul Cheese Block.jpg" alt="Amul Cheese Block" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Cheese Block</h2>
+                            <p class="product-card-desc">Processed cheese block, perfect for sandwiches, toast and cooking.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200g/500g</span>
+                                <span class="product-price-chip">₹115 - ₹265</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Cheese Block&amp;size=200g/500g&amp;price=₹115 - ₹265&amp;category=butter-cheese" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="butter-cheese" data-search="amul cheese slices individually wrapped cheese slices perfect for burgers and sandwiches. butter, cheese &amp; paneer">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-gold">100g (5 slices)</span>
+                            <img src="images/Amul Cheese Slices.jpg" alt="Amul Cheese Slices" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Cheese Slices</h2>
+                            <p class="product-card-desc">Individually wrapped cheese slices perfect for burgers and sandwiches.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">5 or 10 slices</span>
+                                <span class="product-price-chip">₹65 - ₹125</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Cheese Slices&amp;size=5 or 10 slices&amp;price=₹65 - ₹125&amp;category=butter-cheese" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="butter-cheese" data-search="amul cheese spread creamy cheese spread, perfect for bread, crackers and sandwiches. butter, cheese &amp; paneer">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-gold">Butter</span>
+                            <img src="images/Amul Cheese Spread.jpg" alt="Amul Cheese Spread" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Cheese Spread</h2>
+                            <p class="product-card-desc">Creamy cheese spread, perfect for bread, crackers and sandwiches.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200g</span>
+                                <span class="product-price-chip">₹90</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Cheese Spread&amp;size=200g&amp;price=₹90&amp;category=butter-cheese" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="butter-cheese" data-search="amul lite butter low-fat butter spread with 25% less fat than regular butter. butter, cheese &amp; paneer">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-gold">Butter</span>
+                            <img src="images/Amul Lite Butter.jpg" alt="Amul Lite Butter" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Lite Butter</h2>
+                            <p class="product-card-desc">Low-fat butter spread with 25% less fat than regular butter.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">100g</span>
+                                <span class="product-price-chip">₹50 - ₹235</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Lite Butter&amp;price=₹50 - ₹235&amp;category=butter-cheese" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="butter-cheese" data-search="mozzarella cheese ideal for pizzas, pastas and other italian dishes. butter, cheese &amp; paneer">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-gold">Butter</span>
+                            <img src="images/Mozzarella Cheese.jpg" alt="Mozzarella Cheese" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Mozzarella Cheese</h2>
+                            <p class="product-card-desc">Ideal for pizzas, pastas and other Italian dishes.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">Popular</span>
+                                <span class="product-price-chip">₹130 - ₹580</span>
+                            </div>
+                            <a href="enquiry.html?product=Mozzarella Cheese&amp;category=butter-cheese" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="butter-cheese" data-search="pizza cheese special blend of cheese perfect for homemade pizzas. butter, cheese &amp; paneer">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-gold">Butter</span>
+                            <img src="images/Pizza Cheese.jpg" alt="Pizza Cheese" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Pizza Cheese</h2>
+                            <p class="product-card-desc">Special blend of cheese perfect for homemade pizzas.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200g</span>
+                                <span class="product-price-chip">₹125 - ₹290</span>
+                            </div>
+                            <a href="enquiry.html?product=Pizza Cheese&amp;category=butter-cheese" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="butter-cheese" data-search="amul paneer fresh and soft cottage cheese, ideal for indian recipes. butter, cheese &amp; paneer">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-gold">Butter</span>
+                            <img src="images/Amul Paneer.jpg" alt="Amul Paneer" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Paneer</h2>
+                            <p class="product-card-desc">Fresh and soft cottage cheese, ideal for Indian recipes.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">Essential</span>
+                                <span class="product-price-chip">₹80 - ₹340</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Paneer&amp;category=butter-cheese" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="butter-cheese" data-search="malai paneer premium paneer with higher fat content for richer taste. butter, cheese &amp; paneer">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-gold">Butter</span>
+                            <img src="images/Malai Paneer.jpg" alt="Malai Paneer" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Malai Paneer</h2>
+                            <p class="product-card-desc">Premium paneer with higher fat content for richer taste.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200g</span>
+                                <span class="product-price-chip">₹90</span>
+                            </div>
+                            <a href="enquiry.html?product=Malai Paneer&amp;category=butter-cheese" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="milk" data-search="amul gold milk full cream milk with 4.5% fat and 8.5% snf content. milk, dahi &amp; ghee">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-blue">Essential</span>
+                            <img src="images/Amul Gold Milk.jpg" alt="Amul Gold Milk" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Gold Milk</h2>
+                            <p class="product-card-desc">Full cream milk with 4.5% fat and 8.5% SNF content.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">500ml/1L</span>
+                                <span class="product-price-chip">₹33 - ₹65</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Gold Milk&amp;size=500ml/1L&amp;price=₹33 - ₹65&amp;category=milk" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="milk" data-search="amul taaza milk toned milk with 3% fat and 8.5% snf content. milk, dahi &amp; ghee">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-blue">500ml</span>
+                            <img src="images/Amul Taaza Milk.jpg" alt="Amul Taaza Milk" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Taaza Milk</h2>
+                            <p class="product-card-desc">Toned milk with 3% fat and 8.5% SNF content.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">500ml/1L</span>
+                                <span class="product-price-chip">₹25 - ₹49</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Taaza Milk&amp;size=500ml/1L&amp;price=₹25 - ₹49&amp;category=milk" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="milk" data-search="amul kadhai dudh traditional milk with the goodness of saffron, cardamom and other spices. milk, dahi &amp; ghee">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-blue">Milk</span>
+                            <img src="images/Amul Kadhai Dudh.jpg" alt="Amul Kadhai Dudh" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Kadhai Dudh</h2>
+                            <p class="product-card-desc">Traditional milk with the goodness of saffron, cardamom and other spices.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml</span>
+                                <span class="product-price-chip">₹30</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Kadhai Dudh&amp;size=200ml&amp;price=₹30&amp;category=milk" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="milk" data-search="amul masti dahi fresh curd made from pasteurized milk, rich in protein and calcium. milk, dahi &amp; ghee">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-blue">Daily Essential</span>
+                            <img src="images/Amul Masti Dahi.jpg" alt="Amul Masti Dahi" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Masti Dahi</h2>
+                            <p class="product-card-desc">Fresh curd made from pasteurized milk, rich in protein and calcium.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200g/400g/1kg</span>
+                                <span class="product-price-chip">₹25 - ₹95</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Masti Dahi&amp;size=200g/400g/1kg&amp;price=₹25 - ₹95&amp;category=milk" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="milk" data-search="slim &amp; trim milk double toned milk with only 0.5% fat, ideal for weight watchers. milk, dahi &amp; ghee">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-blue">500ml</span>
+                            <img src="images/Slim &amp; Trim Milk.jpg" alt="Slim &amp; Trim Milk" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Slim &amp; Trim Milk</h2>
+                            <p class="product-card-desc">Double toned milk with only 0.5% fat, ideal for weight watchers.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">500ml/1L</span>
+                                <span class="product-price-chip">₹22 - ₹44</span>
+                            </div>
+                            <a href="enquiry.html?product=Slim &amp; Trim Milk&amp;size=500ml/1L&amp;price=₹22 - ₹44&amp;category=milk" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="milk" data-search="amul shakti milk toned milk enriched with vitamins a &amp; d for better nutrition. milk, dahi &amp; ghee">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-blue">500ml</span>
+                            <img src="images/Amul Shakti Milk.jpg" alt="Amul Shakti Milk" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Shakti Milk</h2>
+                            <p class="product-card-desc">Toned milk enriched with vitamins A &amp; D for better nutrition.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">500ml/1L</span>
+                                <span class="product-price-chip">₹27 - ₹53</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Shakti Milk&amp;size=500ml/1L&amp;price=₹27 - ₹53&amp;category=milk" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="milk" data-search="amul pure ghee pure clarified butter made from fresh cream, ideal for indian cooking. milk, dahi &amp; ghee">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-blue">Bestseller</span>
+                            <img src="images/Amul Pure Ghee.jpg" alt="Amul Pure Ghee" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Pure Ghee</h2>
+                            <p class="product-card-desc">Pure clarified butter made from fresh cream, ideal for Indian cooking.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml/500ml/1L</span>
+                                <span class="product-price-chip">₹120 - ₹550</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Pure Ghee&amp;size=200ml/500ml/1L&amp;price=₹120 - ₹550&amp;category=milk" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="milk" data-search="amul mithai mate sweetened condensed milk, perfect for desserts and sweets. milk, dahi &amp; ghee">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-blue">200g</span>
+                            <img src="images/Amul Mithai Mate.jpg" alt="Amul Mithai Mate" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Mithai Mate</h2>
+                            <p class="product-card-desc">Sweetened condensed milk, perfect for desserts and sweets.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200g/400g</span>
+                                <span class="product-price-chip">₹65 - ₹125</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Mithai Mate&amp;size=200g/400g&amp;price=₹65 - ₹125&amp;category=milk" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="beverages" data-search="amul lassi traditional yogurt-based drink, available in sweet and mango flavors. chilled beverages">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-green">Refreshing</span>
+                            <img src="images/Amul Lassi.jpg" alt="Amul Lassi" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Lassi</h2>
+                            <p class="product-card-desc">Traditional yogurt-based drink, available in sweet and mango flavors.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml/1L</span>
+                                <span class="product-price-chip">₹20 - ₹80</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Lassi&amp;size=200ml/1L&amp;price=₹20 - ₹80&amp;category=beverages" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="beverages" data-search="amul chaas refreshing buttermilk with spices, perfect for hot summer days. chilled beverages">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-green">200ml</span>
+                            <img src="images/Amul Chaas.jpg" alt="Amul Chaas" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Chaas</h2>
+                            <p class="product-card-desc">Refreshing buttermilk with spices, perfect for hot summer days.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml/1L</span>
+                                <span class="product-price-chip">₹15 - ₹65</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Chaas&amp;size=200ml/1L&amp;price=₹15 - ₹65&amp;category=beverages" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="beverages" data-search="amul kool refreshing milk-based drink available in various flavors like chocolate, coffee, and more. chilled beverages">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-green">Chilled Beverages</span>
+                            <img src="images/Amul Kool.jpg" alt="Amul Kool" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Kool</h2>
+                            <p class="product-card-desc">Refreshing milk-based drink available in various flavors like chocolate, coffee, and more.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml</span>
+                                <span class="product-price-chip">₹25</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Kool&amp;size=200ml&amp;price=₹25&amp;category=beverages" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="beverages" data-search="mango lassi refreshing yogurt drink with real mango pulp and sweeteners. chilled beverages">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-green">200ml</span>
+                            <img src="images/Mango Lassi.jpg" alt="Mango Lassi" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Mango Lassi</h2>
+                            <p class="product-card-desc">Refreshing yogurt drink with real mango pulp and sweeteners.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml/1L</span>
+                                <span class="product-price-chip">₹25 - ₹90</span>
+                            </div>
+                            <a href="enquiry.html?product=Mango Lassi&amp;size=200ml/1L&amp;price=₹25 - ₹90&amp;category=beverages" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="beverages" data-search="rose lassi traditional lassi with rose flavor, refreshing and delicious. chilled beverages">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-green">200ml</span>
+                            <img src="images/Rose Lassi.jpg" alt="Rose Lassi" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Rose Lassi</h2>
+                            <p class="product-card-desc">Traditional lassi with rose flavor, refreshing and delicious.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml/1L</span>
+                                <span class="product-price-chip">₹20 - ₹85</span>
+                            </div>
+                            <a href="enquiry.html?product=Rose Lassi&amp;size=200ml/1L&amp;price=₹20 - ₹85&amp;category=beverages" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="beverages" data-search="amul kool chocolate refreshing chocolate flavored milk, perfect for a quick energy boost. chilled beverages">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-green">Popular</span>
+                            <img src="images/Amul Kool Chocolate.jpg" alt="Amul Kool Chocolate" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Kool Chocolate</h2>
+                            <p class="product-card-desc">Refreshing chocolate flavored milk, perfect for a quick energy boost.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml/1L</span>
+                                <span class="product-price-chip">₹25 - ₹90</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Kool Chocolate&amp;size=200ml/1L&amp;price=₹25 - ₹90&amp;category=beverages" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="beverages" data-search="amul kool cafe coffee flavored milk drink, perfect for coffee lovers on the go. chilled beverages">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-green">Chilled Beverages</span>
+                            <img src="images/Amul Kool Cafe.jpg" alt="Amul Kool Cafe" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Kool Cafe</h2>
+                            <p class="product-card-desc">Coffee flavored milk drink, perfect for coffee lovers on the go.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml</span>
+                                <span class="product-price-chip">₹25</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Kool Cafe&amp;size=200ml&amp;price=₹25&amp;category=beverages" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="beverages" data-search="amul kool kesar saffron flavored milk drink, with the royal taste of kesar. chilled beverages">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-green">Chilled Beverages</span>
+                            <img src="images/Amul Kool Kesar.jpg" alt="Amul Kool Kesar" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Kool Kesar</h2>
+                            <p class="product-card-desc">Saffron flavored milk drink, with the royal taste of kesar.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml</span>
+                                <span class="product-price-chip">₹25</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Kool Kesar&amp;size=200ml&amp;price=₹25&amp;category=beverages" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product-grid-item" data-category="beverages" data-search="amul kool elaichi cardamom flavored milk drink, refreshing and aromatic. chilled beverages">
+                    <article class="product-atelier-card card-3d-tilt">
+                        <div class="product-media-frame">
+                            <span class="product-pill-tag tag-green">Chilled Beverages</span>
+                            <img src="images/Amul Kool Elaichi.jpg" alt="Amul Kool Elaichi" loading="lazy" width="400" height="300" onerror="this.src='Amul.jpg';" />
+                        </div>
+                        <div class="product-card-body">
+                            <h2 class="product-card-title">Amul Kool Elaichi</h2>
+                            <p class="product-card-desc">Cardamom flavored milk drink, refreshing and aromatic.</p>
+                            <div class="product-meta-row">
+                                <span class="product-size-chip">200ml</span>
+                                <span class="product-price-chip">₹25</span>
+                            </div>
+                            <a href="enquiry.html?product=Amul Kool Elaichi&amp;size=200ml&amp;price=₹25&amp;category=beverages" class="btn-enquire-card">
+                                <i class="bi bi-bag-plus"></i> Enquire Availability
+                            </a>
+                        </div>
+                    </article>
                 </div>
             </div>
-            
-            <div class="col-md-3 col-sm-6 mb-4">
-                <h3 class="text-white h5">Quick Links</h3>
-                <ul class="list-unstyled">
+
+            <div id="noProductsFound" class="atelier-surface-card text-center my-5 d-none">
+                <i class="bi bi-search fs-1 text-muted mb-3 d-block"></i>
+                <h2 class="h4">No matching products found</h2>
+                <p class="text-secondary mb-3">Try clearing your search or switching back to all categories.</p>
+                <button type="button" id="resetFiltersBtn" class="btn-atelier-primary">Show All 45 Products</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="atelier-footer">
+    <div class="container">
+        <div class="row g-4 pb-4">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="brand-logo-frame"><img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" width="44" height="44" loading="lazy" /></span>
+                    <div>
+                        <h2 class="h5 mb-0">Shree Laxmi Amul Shopiee</h2>
+                        <span class="small text-warning">Amul – The Taste of India</span>
+                    </div>
+                </div>
+                <p class="small mb-4">Your one-stop destination for fresh, authentic Amul ice creams, milk, butter, cheese, paneer, and chilled beverages since 2014.</p>
+                <div class="d-flex gap-2 mb-3">
+                    <a href="https://www.facebook.com/share/16Y5YfVZGN/?mibextid=qi2Omg" class="footer-social-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
+                    <a href="https://wa.me/919890377098" class="footer-social-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
+                </div>
+                <div class="d-flex flex-wrap gap-3 small">
+                    <a href="gallery.html#certification"><i class="bi bi-award text-warning me-1"></i> FSSAI Certified</a>
+                    <a href="products.html"><i class="bi bi-shield-check text-info me-1"></i> Authentic Products</a>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
+                <h3 class="h6 text-uppercase letter-spacing-1 mb-3">Explore</h3>
+                <ul class="list-unstyled footer-link-list small">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="products.html">Products</a></li>
@@ -1315,122 +1048,129 @@
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
-            
-            <div class="col-md-3 col-sm-6 mb-4">
-                <h3 class="text-white h5">Information</h3>
-                <ul class="list-unstyled">
+            <div class="col-6 col-md-4 col-lg-2">
+                <h3 class="h6 text-uppercase letter-spacing-1 mb-3">Information</h3>
+                <ul class="list-unstyled footer-link-list small">
                     <li><a href="faq.html">FAQ</a></li>
                     <li><a href="nutritional-info.html">Nutritional Info</a></li>
+                    <li><a href="enquiry.html">Product Enquiry</a></li>
                     <li><a href="terms.html">Terms of Service</a></li>
                     <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="enquiry.html">Product Enquiry</a></li>
                 </ul>
             </div>
-            
-            <div class="col-lg-2 mb-4">
-                <h3 class="text-white h5">Contact Us</h3>
-                <address class="text-white-50">
-                    <p><i class="bi bi-geo-alt-fill"></i> 210, Pachmarg Road,<br>opp. Police Station, Delwadi, Kudan,<br>Maharashtra 401502</p>
-                    <p><i class="bi bi-telephone-fill"></i> <a href="tel:+919890377098">+91 9890377098</a></p>
-                    <p style="display: flex; align-items: center;"><i class="bi bi-envelope-fill me-1"></i> <a href="mailto:ompradippatil@gmail.com" style="word-break: break-word; font-size: 0.90em;">ompradippatil@gmail.com</a></p>
+            <div class="col-md-4 col-lg-3">
+                <h3 class="h6 text-uppercase letter-spacing-1 mb-3">Visit Store</h3>
+                <address class="small mb-0">
+                    <p class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>210, Pachmarg Road, opp. Police Station, Delwadi, Kudan, Maharashtra 401502</p>
+                    <p class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i><a href="tel:+919890377098">+91 9890377098</a></p>
+                    <p class="mb-0"><i class="bi bi-envelope-fill text-warning me-2"></i><a href="mailto:ompradippatil@gmail.com">ompradippatil@gmail.com</a></p>
                 </address>
             </div>
         </div>
-        
-        <hr class="bg-light opacity-25">
-        
-        <div class="row footer-bottom">
-            <div class="col-md-6">
-                <p class="text-white-50 small mb-0">&copy; <span id="currentYear">2026</span> Shree Laxmi Amul Shopiee. All Rights Reserved.</p>
-            </div>
-            <div class="col-md-6 text-md-end">
-                <a href="enquiry.html" class="text-white-50 small me-3">Business Enquiry</a>
-            </div>
+        <hr class="border-light opacity-10 my-4" />
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+            <p class="mb-0">&copy; <span id="currentYear">2026</span> Shree Laxmi Amul Shopiee. All Rights Reserved.</p>
+            <a href="enquiry.html">Wholesale &amp; Party Enquiries</a>
         </div>
     </div>
 </footer>
 
-<!-- WhatsApp Float Button -->
-<a href="https://wa.me/919890377098" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
-    <i class="bi bi-whatsapp"></i>
+<a href="https://wa.me/919890377098" class="whatsapp-atelier" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <i class="bi bi-whatsapp fs-5"></i><span>WhatsApp Order</span>
 </a>
-
-<!-- Back to Top Button -->
-<button id="back-to-top" type="button" title="Go to top" aria-label="Back to top" style="position: fixed; bottom: 20px; right: 25px; z-index: 999;">
+<button id="back-to-top" class="back-to-top-atelier" type="button" title="Go to top" aria-label="Back to top">
     <i class="bi bi-arrow-up"></i>
 </button>
 
-<!-- Bootstrap JS Bundle with Popper -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<!-- AOS Animation Library -->
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<!-- Shared site scripts -->
-<script src="js/common.js"></script>
-<script src="js/animations.js"></script>
-<script src="js/icecream-bg.js"></script>
-<script src="js/main.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="module" src="js/icecream-3d.js"></script>
+<script src="js/motion-choreography.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        if (typeof AOS !== 'undefined') {
-            AOS.init({
-                duration: 800,
-                easing: 'ease-in-out',
-                once: true,
-                mirror: false
-            });
+document.addEventListener('DOMContentLoaded', () => {
+    const catBtns = document.querySelectorAll('[data-cat-filter]');
+    const subBtns = document.querySelectorAll('[data-subcat-filter]');
+    const subWrap = document.getElementById('iceCreamSubFilters');
+    const searchInput = document.getElementById('productSearchInput');
+    const items = Array.from(document.querySelectorAll('.product-grid-item'));
+    const countEl = document.getElementById('productResultCount');
+    const emptyEl = document.getElementById('noProductsFound');
+    const resetBtn = document.getElementById('resetFiltersBtn');
+
+    let activeCat = 'all';
+    let activeSub = 'all';
+    let query = '';
+
+    const applyFilters = () => {
+        let visible = 0;
+        const showSub = activeCat === 'all' || activeCat === 'ice-cream';
+        if (subWrap) subWrap.classList.toggle('d-none', !showSub);
+
+        items.forEach((el) => {
+            const catMatch = activeCat === 'all' || el.dataset.category === activeCat;
+            const subMatch = !showSub || activeSub === 'all' || el.dataset.subcat === activeSub;
+            const searchMatch = !query || (el.dataset.search || '').includes(query);
+            const show = catMatch && subMatch && searchMatch;
+            el.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+
+        if (countEl) {
+            countEl.textContent = visible === items.length
+                ? `Showing all ${items.length} authentic Amul products`
+                : `Showing ${visible} matching product${visible === 1 ? '' : 's'}`;
         }
+        if (emptyEl) emptyEl.classList.toggle('d-none', visible > 0);
+    };
 
-        if (typeof initBackToTop === 'function') {
-            initBackToTop();
-        } else {
-            const backToTop = document.getElementById('back-to-top');
-            if (backToTop) {
-                window.addEventListener('scroll', function() {
-                    backToTop.classList.toggle('show', window.scrollY > 200);
-                }, { passive: true });
+    const selectCategory = (cat) => {
+        activeCat = cat;
+        activeSub = 'all';
+        catBtns.forEach((b) => b.classList.toggle('active', b.dataset.catFilter === cat));
+        subBtns.forEach((b) => b.classList.toggle('active', b.dataset.subcatFilter === 'all'));
+        applyFilters();
+    };
 
-                backToTop.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-
-                if (window.scrollY > 200) {
-                    backToTop.classList.add('show');
-                }
-            }
-        }
+    catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => selectCategory(btn.dataset.catFilter));
     });
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const filterButtons = document.querySelectorAll('.ice-cream-filter');
-        const items = document.querySelectorAll('.ice-cream-item');
 
-        filterButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                this.classList.add('active');
-
-                const filterValue = this.getAttribute('data-filter');
-
-                items.forEach(item => {
-                    if (filterValue === 'all' || item.classList.contains(filterValue)) {
-                        item.style.display = 'block';
-                        item.classList.add('animate__animated', 'animate__fadeIn');
-                        setTimeout(() => {
-                            item.classList.remove('animate__animated', 'animate__fadeIn');
-                        }, 500);
-                    } else {
-                        item.style.display = 'none';
-                    }
-                });
-            });
+    subBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            activeSub = btn.dataset.subcatFilter;
+            if (activeCat !== 'ice-cream' && activeSub !== 'all') {
+                activeCat = 'ice-cream';
+                catBtns.forEach((b) => b.classList.toggle('active', b.dataset.catFilter === 'ice-cream'));
+            }
+            subBtns.forEach((b) => b.classList.toggle('active', b.dataset.subcatFilter === activeSub));
+            applyFilters();
         });
     });
-</script>
-<script>
-    (function() { var y = document.getElementById('currentYear'); if (y) y.textContent = new Date().getFullYear(); })();
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            query = searchInput.value.trim().toLowerCase();
+            applyFilters();
+        });
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            query = '';
+            selectCategory('all');
+        });
+    }
+
+    // Support direct hash links from Home page (e.g., products.html#butter-cheese)
+    const hashCat = window.location.hash.replace('#', '');
+    if (['ice-cream', 'butter-cheese', 'milk', 'beverages'].includes(hashCat)) {
+        selectCategory(hashCat);
+    } else {
+        applyFilters();
+    }
+});
 </script>
 </body>
 </html>

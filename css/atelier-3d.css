@@ -1,0 +1,1349 @@
+/* ==========================================================================
+   Shree Laxmi Amul Shopiee — 3D Creamery Atelier Design System
+   Editorial Dairy & Artisanal Ice Cream Parlour Aesthetics
+   ========================================================================== */
+
+:root {
+  /* Core Creamery Palette */
+  --cream-50: #FFFDF9;
+  --cream-100: #FBF7F0;
+  --cream-200: #F3EAD9;
+  --waffle-200: #EBD4B0;
+  --waffle-400: #C89353;
+
+  /* Rich Cocoa Ink */
+  --cocoa-950: #160D09;
+  --cocoa-900: #1E120D;
+  --cocoa-800: #2E1C14;
+  --cocoa-700: #4A3228;
+  --cocoa-500: #6E554B;
+  --cocoa-300: #A58E83;
+
+  /* Authentic Amul Brand & Flavor Accents */
+  --amul-blue: #0A4DA3;
+  --amul-blue-deep: #07387A;
+  --amul-crimson: #D71920;
+  --amul-crimson-dark: #B01218;
+  --saffron-gold: #E99B1D;
+  --pistachio: #5C8D4A;
+  --strawberry: #D94862;
+  --mint-ice: #E7F3EE;
+
+  /* Semantic Tokens */
+  --bg-page: var(--cream-100);
+  --bg-surface: var(--cream-50);
+  --bg-elevated: #FFFFFF;
+  --text-primary: var(--cocoa-900);
+  --text-secondary: var(--cocoa-700);
+  --text-muted: var(--cocoa-500);
+  --border-hairline: rgba(30, 18, 13, 0.09);
+  --border-strong: rgba(30, 18, 13, 0.16);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevation & Tactile 3D Shadows */
+  --shadow-soft: 0 10px 30px -10px rgba(30, 18, 13, 0.08), 0 2px 6px -1px rgba(30, 18, 13, 0.04);
+  --shadow-card: 0 20px 50px -16px rgba(30, 18, 13, 0.12), 0 4px 12px -2px rgba(30, 18, 13, 0.05);
+  --shadow-lift: 0 32px 64px -18px rgba(30, 18, 13, 0.22), 0 10px 24px -6px rgba(10, 77, 163, 0.12);
+  --shadow-button: 0 12px 24px -8px rgba(215, 25, 32, 0.42);
+
+  /* Radii & Spacing */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Base Reset & Smooth Foundation */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle artisanal paper grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ambient 3D WebGL Background Canvas */
+#ambient-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+main,
+header,
+footer,
+.atelier-nav-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cocoa-900);
+}
+
+.font-mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 4px 14px rgba(30, 18, 13, 0.05);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cocoa-800);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+  animation: livePulse 2.2s infinite;
+}
+
+.live-dot.closed {
+  background: var(--amul-crimson);
+  animation: none;
+}
+
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+/* Scroll Progress Hairline */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amul-blue), var(--amul-crimson), var(--saffron-gold));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 1060;
+  pointer-events: none;
+}
+
+/* Skip Link for Accessibility */
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  background: var(--cocoa-900);
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-to-content:focus {
+  top: 16px;
+  outline: 3px solid var(--saffron-gold);
+}
+
+/* ==========================================================================
+   Floating Frosted Cream Navbar
+   ========================================================================== */
+.atelier-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  padding: 0.75rem 0;
+  transition: padding 0.35s var(--ease-spring);
+}
+
+.atelier-navbar {
+  background: rgba(255, 253, 249, 0.84);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(30, 18, 13, 0.08);
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.15rem;
+  box-shadow: 0 12px 36px -12px rgba(30, 18, 13, 0.12);
+  transition: all 0.35s var(--ease-spring);
+}
+
+.atelier-nav-wrap.scrolled {
+  padding: 0.45rem 0;
+}
+
+.atelier-nav-wrap.scrolled .atelier-navbar {
+  background: rgba(255, 253, 249, 0.94);
+  box-shadow: 0 18px 40px -14px rgba(30, 18, 13, 0.18);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.brand-logo-frame {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(10, 77, 163, 0.18);
+  box-shadow: 0 4px 12px rgba(10, 77, 163, 0.15);
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.brand-logo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  color: var(--cocoa-900);
+  display: block;
+}
+
+.brand-subtitle {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amul-blue);
+  display: block;
+}
+
+.atelier-nav-links .nav-link {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--cocoa-700);
+  padding: 0.5rem 0.95rem !important;
+  border-radius: var(--radius-pill);
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-spring);
+  position: relative;
+}
+
+.atelier-nav-links .nav-link:hover {
+  color: var(--amul-blue);
+  background: rgba(10, 77, 163, 0.07);
+}
+
+.atelier-nav-links .nav-link.active {
+  color: #fff !important;
+  background: var(--cocoa-900);
+  box-shadow: 0 6px 16px -4px rgba(30, 18, 13, 0.3);
+}
+
+.nav-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--amul-crimson), #E8383F);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border: none;
+  box-shadow: var(--shadow-button);
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+  white-space: nowrap;
+}
+
+.nav-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -8px rgba(215, 25, 32, 0.52);
+  color: #fff;
+}
+
+.atelier-toggler {
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 0.4rem 0.65rem;
+  background: var(--cream-50);
+  color: var(--cocoa-900);
+}
+
+@media (max-width: 991.98px) {
+  .atelier-navbar {
+    border-radius: 22px;
+    padding: 0.55rem 0.9rem;
+  }
+  .atelier-nav-links {
+    padding-top: 0.75rem;
+    gap: 0.25rem;
+  }
+  .atelier-nav-links .nav-link {
+    padding: 0.65rem 1rem !important;
+  }
+}
+
+/* ==========================================================================
+   Buttons & Magnetic Interactive Controls
+   ========================================================================== */
+.btn-atelier-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--cocoa-900);
+  color: var(--cream-50);
+  font-weight: 600;
+  font-size: 0.96rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  box-shadow: 0 14px 28px -10px rgba(30, 18, 13, 0.45);
+  transition: transform 0.3s var(--ease-spring), background-color 0.25s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-atelier-primary:hover {
+  background: var(--amul-blue);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -10px rgba(10, 77, 163, 0.42);
+}
+
+.btn-atelier-crimson {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.85rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--amul-crimson), #EB333B);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.96rem;
+  text-decoration: none;
+  border: none;
+  box-shadow: var(--shadow-button);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-atelier-crimson:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 36px -10px rgba(215, 25, 32, 0.55);
+}
+
+.btn-atelier-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.88rem 1.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--cocoa-900);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s var(--ease-spring), background-color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-atelier-outline:hover {
+  background: #fff;
+  border-color: var(--cocoa-900);
+  color: var(--cocoa-900);
+  transform: translateY(-2px);
+}
+
+/* Accessible focus styles */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--amul-blue);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Hero 3D Creamery Stage (index.html)
+   ========================================================================== */
+.hero-atelier {
+  position: relative;
+  padding: 2.25rem 0 4.5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 36%, rgba(233, 155, 29, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 18% 22%, rgba(10, 77, 163, 0.08) 0%, transparent 42%),
+    linear-gradient(180deg, #FFFDF9 0%, #FBF7F0 100%);
+}
+
+.hero-display-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 5.2vw, 4.55rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: var(--cocoa-900);
+  margin: 1.15rem 0 1.25rem;
+}
+
+.hero-display-title .italic-scoop {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--amul-crimson);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-lead {
+  font-size: clamp(1.03rem, 1.35vw, 1.2rem);
+  color: var(--cocoa-700);
+  max-width: 52ch;
+  margin-bottom: 1.85rem;
+}
+
+/* 3D Canvas Stage Container */
+.hero-3d-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(410px, 56vh, 570px);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.95) 0%, rgba(243, 234, 217, 0.85) 68%, rgba(235, 212, 176, 0.65) 100%);
+  border: 1px solid rgba(30, 18, 13, 0.08);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.hero-3d-stage:active {
+  cursor: grabbing;
+}
+
+#hero-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage-floating-hud {
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.stage-flavor-readout {
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 18, 13, 0.08);
+  border-radius: 16px;
+  padding: 0.65rem 0.95rem;
+  box-shadow: 0 8px 24px rgba(30, 18, 13, 0.08);
+  pointer-events: auto;
+}
+
+.stage-flavor-readout .flavor-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cocoa-500);
+  display: block;
+}
+
+.stage-flavor-readout .flavor-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--cocoa-900);
+}
+
+.stage-drag-hint {
+  background: rgba(30, 18, 13, 0.82);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  backdrop-filter: blur(8px);
+}
+
+.stage-top-badge {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 18, 13, 0.08);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--amul-blue);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Interactive Flavor Swatch Selector */
+.flavor-switcher-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cocoa-500);
+  margin-bottom: 0.65rem;
+  display: block;
+}
+
+.flavor-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.flavor-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.92rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cocoa-800);
+  cursor: pointer;
+  transition: all 0.25s var(--ease-spring);
+  box-shadow: 0 3px 10px rgba(30, 18, 13, 0.04);
+}
+
+.flavor-pill-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--cocoa-700);
+}
+
+.flavor-pill-btn.active {
+  background: var(--cocoa-900);
+  color: #fff;
+  border-color: var(--cocoa-900);
+  box-shadow: 0 10px 20px -6px rgba(30, 18, 13, 0.35);
+}
+
+.flavor-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(30, 18, 13, 0.15);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Infinite Marquee Ticker
+   ========================================================================== */
+.flavor-marquee-strip {
+  background: var(--cocoa-900);
+  color: var(--cream-100);
+  padding: 0.9rem 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.flavor-marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.75rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cream-100);
+}
+
+.marquee-sep {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--saffron-gold);
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   3D Tactile Cards & Perspective Tilt System
+   ========================================================================== */
+.section-atelier {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  position: relative;
+}
+
+.section-header-atelier {
+  max-width: 680px;
+  margin-bottom: 2.75rem;
+}
+
+.section-title-atelier {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--cocoa-900);
+  margin: 0.75rem 0 0.9rem;
+}
+
+.section-subtitle-atelier {
+  font-size: 1.05rem;
+  color: var(--cocoa-700);
+  margin: 0;
+}
+
+.card-3d-tilt {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.35s var(--ease-spring), border-color 0.35s ease;
+  overflow: hidden;
+}
+
+.card-3d-tilt:hover {
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(10, 77, 163, 0.22);
+}
+
+.card-3d-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.45) 0%, transparent 55%);
+  z-index: 3;
+}
+
+.card-3d-tilt:hover .card-3d-glare {
+  opacity: 1;
+}
+
+/* Bento Category Cards */
+.bento-offer-card {
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+}
+
+.bento-icon-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.35rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.bento-blue { background: linear-gradient(145deg, #E8F1FD, #D5E5FA); color: var(--amul-blue); }
+.bento-berry { background: linear-gradient(145deg, #FCECEF, #F9D4DC); color: var(--amul-crimson); }
+.bento-saffron { background: linear-gradient(145deg, #FEF5E3, #FCE5B8); color: #B4690E; }
+.bento-pistachio { background: linear-gradient(145deg, #ECF5E8, #D7EACF); color: #3D6A2E; }
+
+.bento-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--amul-blue);
+  margin-top: 1.25rem;
+}
+
+.bento-offer-card:hover .bento-link-arrow i {
+  transform: translateX(4px);
+}
+.bento-link-arrow i {
+  transition: transform 0.25s var(--ease-spring);
+}
+
+/* ==========================================================================
+   Product Atelier Cards (Home & Products Page)
+   ========================================================================== */
+.product-atelier-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring), border-color 0.3s ease;
+}
+
+.product-atelier-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(10, 77, 163, 0.2);
+}
+
+.product-media-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at center, #FFFDF9 20%, #F4ECE0 100%);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  transition: transform 0.55s var(--ease-spring);
+}
+
+.product-atelier-card:hover .product-media-frame img {
+  transform: scale(1.07);
+}
+
+.product-pill-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: var(--cocoa-900);
+  color: #fff;
+  z-index: 2;
+}
+
+.product-pill-tag.tag-crimson { background: var(--amul-crimson); }
+.product-pill-tag.tag-blue { background: var(--amul-blue); }
+.product-pill-tag.tag-gold { background: #C27408; }
+.product-pill-tag.tag-green { background: #2D6A3E; }
+
+.product-card-body {
+  padding: 1.25rem 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-card-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--cocoa-900);
+  margin-bottom: 0.4rem;
+}
+
+.product-card-desc {
+  font-size: 0.88rem;
+  color: var(--cocoa-500);
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.product-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  margin-bottom: 0.95rem;
+  border-top: 1px dashed var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.product-price-chip {
+  font-weight: 700;
+  color: var(--amul-blue);
+  background: rgba(10, 77, 163, 0.08);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.product-size-chip {
+  color: var(--cocoa-500);
+}
+
+.btn-enquire-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.68rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--cream-200);
+  color: var(--cocoa-900);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.25s var(--ease-spring);
+}
+
+.btn-enquire-card:hover {
+  background: var(--cocoa-900);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Dark Cocoa Heritage Band & Testimonials
+   ========================================================================== */
+.cocoa-band {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(233, 155, 29, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 88% 80%, rgba(215, 25, 32, 0.14) 0%, transparent 42%),
+    var(--cocoa-900);
+  color: var(--cream-100);
+  position: relative;
+  overflow: hidden;
+}
+
+.cocoa-band h1,
+.cocoa-band h2,
+.cocoa-band h3,
+.cocoa-band .section-title-atelier {
+  color: var(--cream-50);
+}
+
+.cocoa-band .section-subtitle-atelier {
+  color: rgba(251, 247, 240, 0.78);
+}
+
+.glass-dark-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  backdrop-filter: blur(12px);
+  height: 100%;
+  transition: transform 0.35s var(--ease-spring), border-color 0.3s ease;
+}
+
+.glass-dark-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(233, 155, 29, 0.45);
+}
+
+.stat-number-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-weight: 800;
+  color: var(--saffron-gold);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+/* ==========================================================================
+   Page Hero Banner (Inner Pages)
+   ========================================================================== */
+.page-hero-atelier {
+  padding: clamp(3rem, 6vw, 4.75rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+  background:
+    radial-gradient(circle at 85% 25%, rgba(233, 155, 29, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 12% 75%, rgba(10, 77, 163, 0.1) 0%, transparent 45%),
+    linear-gradient(180deg, #FFFDF9 0%, #FBF7F0 100%);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.page-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--cocoa-900);
+  margin: 0.9rem 0 1rem;
+}
+
+/* Filter Pill Bars (Products / FAQ / Gallery / Nutrition) */
+.atelier-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: center;
+}
+
+.atelier-pills .nav-link,
+.atelier-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--cocoa-800);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-spring);
+}
+
+.atelier-pills .nav-link:hover,
+.atelier-filter-btn:hover {
+  border-color: var(--cocoa-900);
+  transform: translateY(-1px);
+}
+
+.atelier-pills .nav-link.active,
+.atelier-filter-btn.active {
+  background: var(--cocoa-900);
+  color: #fff;
+  border-color: var(--cocoa-900);
+  box-shadow: 0 10px 22px -8px rgba(30, 18, 13, 0.4);
+}
+
+/* Search Input Atelier */
+.atelier-search-box {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.atelier-search-box input {
+  width: 100%;
+  padding: 0.9rem 1.25rem 0.9rem 3rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  font-size: 0.96rem;
+  color: var(--cocoa-900);
+  box-shadow: var(--shadow-soft);
+}
+
+.atelier-search-box .search-icon {
+  position: absolute;
+  left: 1.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cocoa-500);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Gallery & Custom Lightbox
+   ========================================================================== */
+.gallery-tile {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--cream-200);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-spring);
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(22, 13, 9, 0.65) 0%, transparent 55%);
+  opacity: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 1rem;
+  color: #fff;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-tile:hover .gallery-tile-overlay {
+  opacity: 1;
+}
+
+/* Custom Sleek Lightbox */
+.atelier-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2050;
+  background: rgba(22, 13, 9, 0.92);
+  backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.atelier-lightbox.open {
+  display: flex;
+}
+
+.atelier-lightbox img {
+  max-width: 90vw;
+  max-height: 82vh;
+  border-radius: var(--radius-md);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  object-fit: contain;
+}
+
+.lightbox-btn {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.06);
+}
+
+.lightbox-close { top: 1.25rem; right: 1.25rem; }
+.lightbox-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+
+/* ==========================================================================
+   Forms & Accordions (Contact, Enquiry, FAQ, Nutrition)
+   ========================================================================== */
+.atelier-surface-card {
+  background: #fff;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.atelier-form .form-label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--cocoa-800);
+}
+
+.atelier-form .form-control,
+.atelier-form .form-select,
+.atelier-form .input-group-text {
+  border-color: var(--border-strong);
+  border-radius: 12px;
+  padding: 0.72rem 0.95rem;
+  background-color: var(--cream-50);
+  color: var(--cocoa-900);
+  line-height: 1.5;
+}
+
+.atelier-form select.form-select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  padding-right: 2.5rem;
+}
+
+.atelier-form select.form-select::picker-icon {
+  display: none !important;
+}
+
+.atelier-form .input-group .input-group-text {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  background-color: var(--cream-200);
+  color: var(--cocoa-800);
+}
+
+.atelier-form .input-group .form-control,
+.atelier-form .input-group .form-select {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.atelier-form .form-control:focus,
+.atelier-form .form-select:focus {
+  background-color: #fff;
+  border-color: var(--amul-blue);
+  box-shadow: 0 0 0 4px rgba(10, 77, 163, 0.12);
+}
+
+.atelier-accordion .accordion-item {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(30, 18, 13, 0.04);
+}
+
+.atelier-accordion .accordion-button {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.06rem;
+  color: var(--cocoa-900);
+  background: #fff;
+  padding: 1.15rem 1.35rem;
+}
+
+.atelier-accordion .accordion-button:not(.collapsed) {
+  background: var(--cream-100);
+  color: var(--amul-blue);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Footer Atelier
+   ========================================================================== */
+.atelier-footer {
+  background: var(--cocoa-950);
+  color: rgba(251, 247, 240, 0.78);
+  padding: 4.5rem 0 5.5rem;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.atelier-footer h2,
+.atelier-footer h3 {
+  color: var(--cream-50);
+  font-family: var(--font-display);
+}
+
+.atelier-footer a {
+  color: rgba(251, 247, 240, 0.75);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.atelier-footer a:hover {
+  color: var(--saffron-gold);
+}
+
+.footer-link-list li {
+  margin-bottom: 0.55rem;
+}
+
+.footer-social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff !important;
+  font-size: 1.15rem;
+  transition: all 0.25s var(--ease-spring);
+}
+
+.footer-social-btn:hover {
+  background: var(--saffron-gold);
+  color: var(--cocoa-950) !important;
+  transform: translateY(-3px);
+}
+
+/* Floating Concierge Buttons (WhatsApp + Back to Top) */
+.whatsapp-atelier {
+  position: fixed;
+  right: 22px;
+  bottom: 84px;
+  z-index: 1020;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 52px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius-pill);
+  background: #1D9E52;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  box-shadow: 0 14px 30px -6px rgba(29, 158, 82, 0.55);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.whatsapp-atelier:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 36px -6px rgba(29, 158, 82, 0.65);
+  color: #fff;
+}
+
+.back-to-top-atelier {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1020;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(10px);
+  color: var(--cocoa-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.28s ease, transform 0.28s var(--ease-spring), background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.back-to-top-atelier.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top-atelier:hover {
+  background: var(--cocoa-900);
+  color: #fff;
+}
+
+@media (max-width: 575.98px) {
+  .whatsapp-atelier span {
+    display: none;
+  }
+  .whatsapp-atelier {
+    width: 52px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Respect (Mandatory)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}

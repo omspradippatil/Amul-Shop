@@ -5,34 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page Not Found (404) | Shree Laxmi Amul Shopiee</title>
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0a4da3" />
+    <meta name="theme-color" content="#1E120D" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
-    <style>
-        body { background: #f4f7fb; min-height: 100vh; display: flex; flex-direction: column; }
-        .navbar { background: linear-gradient(to right, #0a4da3, #1665c1); }
-    </style>
+    <link rel="stylesheet" href="/css/atelier-3d.css" />
 </head>
-<body>
-<nav class="navbar navbar-dark py-3">
+<body class="d-flex flex-column min-vh-100">
+<canvas id="ambient-3d-canvas" aria-hidden="true"></canvas>
+
+<header class="atelier-nav-wrap">
     <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/">
-            <img src="/Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" width="40" height="40" class="rounded" />
-            <span>Shree Laxmi Amul Shopiee</span>
-        </a>
+        <nav class="navbar navbar-expand-lg atelier-navbar" aria-label="Main navigation">
+            <a class="brand-lockup" href="/">
+                <span class="brand-logo-frame"><img src="/Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" width="44" height="44" /></span>
+                <span><span class="brand-title">Shree Laxmi Amul Shopiee</span><span class="brand-subtitle">Official Amul Outlet • Est. 2014</span></span>
+            </a>
+        </nav>
     </div>
-</nav>
+</header>
 
 <main class="container my-auto py-5 text-center">
-    <div class="card border-0 shadow-sm mx-auto p-5" style="max-width: 540px; border-radius: 16px;">
-        <div class="display-1 fw-bold text-primary">404</div>
-        <h1 class="h3 mt-2 mb-3">Page Not Found</h1>
-        <p class="text-muted mb-4">The page you are looking for might have been moved or does not exist.</p>
-        <div class="d-flex justify-content-center gap-2 flex-wrap">
-            <a href="/" class="btn btn-primary"><i class="bi bi-house me-1"></i> Go to Home</a>
-            <a href="/products.html" class="btn btn-outline-primary"><i class="bi bi-grid me-1"></i> Browse Products</a>
+    <div class="atelier-surface-card mx-auto" style="max-width: 580px;">
+        <span class="eyebrow-pill mb-3"><i class="bi bi-snow2 text-danger"></i> Oops — Scoop Dropped</span>
+        <div class="font-display fw-bold text-primary" style="font-size: clamp(4rem, 10vw, 6rem); line-height: 1;">404</div>
+        <h1 class="h2 mt-2 mb-3">We Couldn't Find That Page</h1>
+        <p class="text-secondary mb-4">The link you followed may have melted away or moved. Head back to our 3D parlor home or explore our 45+ Amul favorites.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="/" class="btn-atelier-crimson btn-magnetic"><i class="bi bi-house"></i> Back to Home</a>
+            <a href="/products.html" class="btn-atelier-outline"><i class="bi bi-grid"></i> Browse Menu</a>
         </div>
     </div>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script type="module" src="/js/icecream-3d.js"></script>
+<script src="/js/motion-choreography.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
+<meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <title>Privacy Policy | Shree Laxmi Amul Shopiee Pachmarg</title>
     <meta name="description" content="Read the Privacy Policy for Shree Laxmi Amul Shopiee to understand how we collect, use, and protect your contact and enquiry information." />
@@ -33,27 +33,15 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="format-detection" content="telephone=no" />
 
-    <!-- Preconnect to CDNs -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preconnect" href="https://unpkg.com" crossorigin />
-
-    <!-- CSS Links -->
+    
+    <meta name="theme-color" content="#1E120D" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link rel="stylesheet" href="css/common.css" />
-    <link rel="stylesheet" href="css/layouts/header-footer.css" />
-    <link rel="stylesheet" href="css/pages/privacy-policy.css" />
-    <link rel="stylesheet" href="css/mobile-fixes.css" />
-    <link rel="stylesheet" href="css/animation-fixes.css" />
-    <link rel="stylesheet" href="css/color-fixes.css" />
-    <link rel="stylesheet" href="css/compatibility/infinity-compatibility.css" />
-
-    
-
-        <script type="application/ld+json">
+    <link rel="stylesheet" href="css/atelier-3d.css" />
+<script type="application/ld+json">
 {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -73,76 +61,48 @@
         ]
 }
     </script>
-
-    <!-- Custom Inline Styles for Header -->
-    <style>
-        .navbar {
-            background: linear-gradient(to right, #0a4da3, #1665c1);
-            padding: 0.8rem 0;
-        }
-        .logo-img {
-            height: 50px;
-            width: auto;
-            margin-right: 10px;
-        }
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: white;
-            font-weight: bold;
-            font-size: 1.25rem;
-            white-space: nowrap;
-        }
-        .shop-name {
-            color: white;
-            font-size: 1.2rem;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
-        }
-
-        @media (max-width: 767.98px) {
-            .logo-img {
-                height: 40px;
-            }
-            .shop-name {
-                font-size: 1rem;
-                max-width: 160px;
-                line-height: 1.2;
-                white-space: normal;
-            }
-        }
-    </style>
 </head>
 <body>
+<a href="#main-content" class="skip-to-content">Skip to content</a>
+<div class="scroll-progress-bar" aria-hidden="true"></div>
+<canvas id="ambient-3d-canvas" aria-hidden="true"></canvas>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Main navigation">
+<header class="atelier-nav-wrap">
     <div class="container">
-        <a class="navbar-brand" href="index.html">
-            <img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" class="logo-img" width="50" height="50" />
-            <span class="shop-name">Shree Laxmi Amul Shopiee</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
-                <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
-                <li class="nav-item"><a class="nav-link " href="products.html">Products</a></li>
-                <li class="nav-item"><a class="nav-link " href="gallery.html">Gallery</a></li>
-                <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
-                <li class="nav-item"><a class="nav-link " href="enquiry.html">Enquiry</a></li>
-            </ul>
-        </div>
+        <nav class="navbar navbar-expand-lg atelier-navbar" aria-label="Main navigation">
+            <a class="brand-lockup" href="index.html">
+                <span class="brand-logo-frame"><img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" width="44" height="44" /></span>
+                <span><span class="brand-title">Shree Laxmi Amul Shopiee</span><span class="brand-subtitle">Official Amul Outlet • Est. 2014</span></span>
+            </a>
+            <button class="navbar-toggler atelier-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-lg-3 align-items-lg-center atelier-nav-links">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="enquiry.html">Enquiry</a></li>
+                </ul>
+                <div class="mt-3 mt-lg-0">
+                    <a href="enquiry.html" class="nav-cta-btn btn-magnetic"><i class="bi bi-bag-heart"></i><span>Order / Enquire</span></a>
+                </div>
+            </div>
+        </nav>
     </div>
-</nav>
-
+</header>
 <main id="main-content">
+    <section class="page-hero-atelier pb-4">
+        <div class="container text-center">
+            <span class="eyebrow-pill hero-reveal"><i class="bi bi-info-circle text-primary"></i> Privacy Policy</span>
+            <p class="text-secondary mx-auto mt-3 mb-0 hero-reveal" style="max-width: 58ch;">How Shree Laxmi Amul Shopiee handles customer inquiries and contact information safely.</p>
+        </div>
+    </section>
 
-<div class="floating-background">
-    <!-- Ice cream elements will be generated by JavaScript -->
-</div>
+
+
 
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -272,150 +232,58 @@
 </div>
 
 
-</main> <!-- Close main content -->
 
-<!-- Footer -->
-<footer class="mt-5 py-5 footer">
-    <!-- Footer decorative elements -->
-    <div class="footer-decoration footer-circle-1"></div>
-    <div class="footer-decoration footer-circle-2"></div>
-    <div class="footer-decoration footer-dots"></div>
-    
+</main>
+<footer class="atelier-footer">
     <div class="container">
-        <div class="row">
-            <div class="col-lg-4 mb-4">
-                <div class="footer-brand">
-                    <img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" class="footer-logo" width="40" height="40" loading="lazy">
-                    <h2 class="text-white mb-0 h5" style="font-size:1.25rem;">Shree Laxmi Amul Shopiee</h2>
+        <div class="row g-4 pb-4">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="brand-logo-frame"><img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" width="44" height="44" loading="lazy" /></span>
+                    <div><h2 class="h5 mb-0">Shree Laxmi Amul Shopiee</h2><span class="small text-warning">Amul – The Taste of India</span></div>
                 </div>
-                <p class="text-white-50 mb-4">Your one-stop destination for all authentic Amul products. Serving the freshest dairy products since 2014.</p>
-                
-                <!-- Social icons with enhanced styling -->
-                <div class="social-icons">
-                    <a href="https://www.facebook.com/share/16Y5YfVZGN/?mibextid=qi2Omg" class="social-icon" title="Facebook" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
-                    <a href="https://wa.me/919890377098" class="social-icon" title="WhatsApp" aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
-                </div>
-                
-                <!-- Awards section -->
-                <div class="footer-awards mt-4">
-                    <div class="award-item">
-                        <div class="award-icon"><i class="bi bi-award"></i></div>
-                        <div class="award-text">
-                            <a href="gallery.html#certification" class="text-white text-decoration-none" style="cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.color='#ffc107'" onmouseout="this.style.color='white'">
-                                FSSAI Certified
-                            </a>
-                        </div>
-                    </div>
-                    <div class="award-item">
-                        <div class="award-icon"><i class="bi bi-shield-check"></i></div>
-                        <div class="award-text">
-                            <a href="products.html" class="text-white text-decoration-none" style="cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.color='#ffc107'" onmouseout="this.style.color='white'">
-                                Authentic Products
-                            </a>
-                        </div>
-                    </div>
+                <p class="small mb-4">Your one-stop destination for fresh, authentic Amul ice creams, milk, butter, cheese, paneer, and chilled beverages since 2014.</p>
+                <div class="d-flex gap-2 mb-3">
+                    <a href="https://www.facebook.com/share/16Y5YfVZGN/?mibextid=qi2Omg" class="footer-social-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
+                    <a href="https://wa.me/919890377098" class="footer-social-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
                 </div>
             </div>
-            
-            <div class="col-md-3 col-sm-6 mb-4">
-                <h3 class="text-white h5">Quick Links</h3>
-                <ul class="list-unstyled">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="products.html">Products</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+            <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
+                <h3 class="h6 text-uppercase mb-3">Explore</h3>
+                <ul class="list-unstyled footer-link-list small">
+                    <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
-            
-            <div class="col-md-3 col-sm-6 mb-4">
-                <h3 class="text-white h5">Information</h3>
-                <ul class="list-unstyled">
-                    <li><a href="faq.html">FAQ</a></li>
-                    <li><a href="nutritional-info.html">Nutritional Info</a></li>
-                    <li><a href="terms.html">Terms of Service</a></li>
-                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="enquiry.html">Product Enquiry</a></li>
+            <div class="col-6 col-md-4 col-lg-2">
+                <h3 class="h6 text-uppercase mb-3">Information</h3>
+                <ul class="list-unstyled footer-link-list small">
+                    <li><a href="faq.html">FAQ</a></li><li><a href="nutritional-info.html">Nutritional Info</a></li><li><a href="enquiry.html">Product Enquiry</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li>
                 </ul>
             </div>
-            
-            <div class="col-lg-2 mb-4">
-                <h3 class="text-white h5">Contact Us</h3>
-                <address class="text-white-50">
-                    <p><i class="bi bi-geo-alt-fill"></i> 210, Pachmarg Road,<br>opp. Police Station, Delwadi, Kudan,<br>Maharashtra 401502</p>
-                    <p><i class="bi bi-telephone-fill"></i> <a href="tel:+919890377098">+91 9890377098</a></p>
-                    <p style="display: flex; align-items: center;"><i class="bi bi-envelope-fill me-1"></i> <a href="mailto:ompradippatil@gmail.com" style="word-break: break-word; font-size: 0.90em;">ompradippatil@gmail.com</a></p>
+            <div class="col-md-4 col-lg-3">
+                <h3 class="h6 text-uppercase mb-3">Visit Store</h3>
+                <address class="small mb-0">
+                    <p class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>210, Pachmarg Road, opp. Police Station, Delwadi, Kudan, Maharashtra 401502</p>
+                    <p class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i><a href="tel:+919890377098">+91 9890377098</a></p>
+                    <p class="mb-0"><i class="bi bi-envelope-fill text-warning me-2"></i><a href="mailto:ompradippatil@gmail.com">ompradippatil@gmail.com</a></p>
                 </address>
             </div>
         </div>
-        
-        <hr class="bg-light opacity-25">
-        
-        <div class="row footer-bottom">
-            <div class="col-md-6">
-                <p class="text-white-50 small mb-0">&copy; <span id="currentYear">2026</span> Shree Laxmi Amul Shopiee. All Rights Reserved.</p>
-            </div>
-            <div class="col-md-6 text-md-end">
-                <a href="enquiry.html" class="text-white-50 small me-3">Business Enquiry</a>
-            </div>
+        <hr class="border-light opacity-10 my-4" />
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+            <p class="mb-0">&copy; <span id="currentYear">2026</span> Shree Laxmi Amul Shopiee. All Rights Reserved.</p>
+            <a href="enquiry.html">Wholesale &amp; Party Enquiries</a>
         </div>
     </div>
 </footer>
 
-<!-- WhatsApp Float Button -->
-<a href="https://wa.me/919890377098" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
-    <i class="bi bi-whatsapp"></i>
-</a>
+<a href="https://wa.me/919890377098" class="whatsapp-atelier" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><i class="bi bi-whatsapp fs-5"></i><span>WhatsApp Order</span></a>
+<button id="back-to-top" class="back-to-top-atelier" type="button" title="Go to top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
-<!-- Back to Top Button -->
-<button id="back-to-top" type="button" title="Go to top" aria-label="Back to top" style="position: fixed; bottom: 20px; right: 25px; z-index: 999;">
-    <i class="bi bi-arrow-up"></i>
-</button>
-
-<!-- Bootstrap JS Bundle with Popper -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<!-- AOS Animation Library -->
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<!-- Shared site scripts -->
-<script src="js/common.js"></script>
-<script src="js/animations.js"></script>
-<script src="js/icecream-bg.js"></script>
-<script src="js/main.js"></script>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        if (typeof AOS !== 'undefined') {
-            AOS.init({
-                duration: 800,
-                easing: 'ease-in-out',
-                once: true,
-                mirror: false
-            });
-        }
-
-        if (typeof initBackToTop === 'function') {
-            initBackToTop();
-        } else {
-            const backToTop = document.getElementById('back-to-top');
-            if (backToTop) {
-                window.addEventListener('scroll', function() {
-                    backToTop.classList.toggle('show', window.scrollY > 200);
-                }, { passive: true });
-
-                backToTop.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-
-                if (window.scrollY > 200) {
-                    backToTop.classList.add('show');
-                }
-            }
-        }
-    });
-</script>
-<script>
-    (function() { var y = document.getElementById('currentYear'); if (y) y.textContent = new Date().getFullYear(); })();
-</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="module" src="js/icecream-3d.js"></script>
+<script src="js/motion-choreography.js"></script>
 </body>
 </html>
