@@ -71,15 +71,7 @@
     "openingHoursSpecification": [
         {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday"
-            ],
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
             "opens": "07:00",
             "closes": "23:00"
         }
@@ -139,7 +131,7 @@
 
 <main id="main-content">
 
-    <!-- HERO: Interactive 3D Creamery Stage -->
+    <!-- HERO: Borderless Full-Viewport 3D Creamery Studio -->
     <section class="hero-atelier">
         <div class="container">
             <div class="row align-items-center g-4 g-lg-5">
@@ -154,31 +146,31 @@
                     </h1>
 
                     <p class="hero-lead hero-reveal">
-                        Welcome to <strong>Shree Laxmi Amul Shopiee</strong>—your authorized neighborhood creamery &amp; cold-chain dairy parlor in Kudan, Palghar. Spin our 3D scoop cone, pick a flavor, or browse 45+ genuine Amul delights.
+                        Welcome to <strong>Shree Laxmi Amul Shopiee</strong>—your authorized neighborhood creamery &amp; cold-chain dairy parlor in Kudan, Palghar. Explore 45+ genuine Amul ice creams, daily dairy essentials, and chilled beverages.
                     </p>
 
-                    <!-- Interactive 3D Flavor Switcher -->
+                    <!-- Signature Flavor Switcher -->
                     <div class="mb-4 hero-reveal">
-                        <span class="flavor-switcher-label">Interactive 3D Flavor Studio — Tap to Morph Cone</span>
+                        <span class="flavor-switcher-label">Signature Flavors</span>
                         <div class="flavor-pills" role="group" aria-label="Select 3D ice cream cone flavor">
                             <button type="button" class="flavor-pill-btn active" data-flavor-key="kesarPista" aria-pressed="true">
-                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #EFA93A, #8BB96E);"></span>
+                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #F2AE3C, #8BBF68);"></span>
                                 <span>Kesar Pista</span>
                             </button>
                             <button type="button" class="flavor-pill-btn" data-flavor-key="chocoRoyale" aria-pressed="false">
-                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #4A2518, #7A432D);"></span>
+                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #482216, #7D422B);"></span>
                                 <span>Choco Royale</span>
                             </button>
                             <button type="button" class="flavor-pill-btn" data-flavor-key="berryTricone" aria-pressed="false">
-                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #E25372, #6E4B9E);"></span>
+                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #E34E6F, #7348A8);"></span>
                                 <span>Wild Berry</span>
                             </button>
                             <button type="button" class="flavor-pill-btn" data-flavor-key="alphonsoMango" aria-pressed="false">
-                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #F59E0B, #FDE68A);"></span>
+                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #F79D1E, #FDE68A);"></span>
                                 <span>Alphonso Mango</span>
                             </button>
                             <button type="button" class="flavor-pill-btn" data-flavor-key="vanillaBean" aria-pressed="false">
-                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #F7E7CE, #E8B878);"></span>
+                                <span class="flavor-swatch" style="background: linear-gradient(135deg, #F8E6CA, #E6B170);"></span>
                                 <span>Vanilla Bean</span>
                             </button>
                         </div>
@@ -198,23 +190,10 @@
 
                 <div class="col-lg-6">
                     <div class="hero-3d-stage">
-                        <span class="stage-top-badge">
-                            <i class="bi bi-badge-3d me-1"></i> Interactive WebGL
-                        </span>
                         <canvas id="hero-3d-canvas"></canvas>
                         <noscript>
-                            <img src="images/Ice Cream Collection.jpg" alt="Amul Ice Cream Collection" class="w-100 h-100 object-fit-cover" />
+                            <img src="images/Ice Cream Collection.jpg" alt="Amul Ice Cream Collection" class="w-100 h-100 object-fit-cover rounded-4" />
                         </noscript>
-                        <div class="stage-floating-hud">
-                            <div class="stage-flavor-readout">
-                                <span class="flavor-kicker" id="stageFlavorKicker">Signature Heritage Scoop</span>
-                                <span class="flavor-name" id="stageFlavorName">Royal Kesar Pista</span>
-                            </div>
-                            <span class="stage-drag-hint">
-                                <i class="bi bi-arrows-move"></i>
-                                <span>Drag to spin 360°</span>
-                            </span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -233,7 +212,6 @@
             <span class="marquee-item">Alphonso Mango Lassi <span class="marquee-sep"></span></span>
             <span class="marquee-item">Custom Ice Cream Cakes <span class="marquee-sep"></span></span>
             <span class="marquee-item">Amul Gold Full Cream Milk <span class="marquee-sep"></span></span>
-            <!-- Duplicate track for seamless loop -->
             <span class="marquee-item" aria-hidden="true">Royal Kesar Pista <span class="marquee-sep"></span></span>
             <span class="marquee-item" aria-hidden="true">Amul Tricone Crunch <span class="marquee-sep"></span></span>
             <span class="marquee-item" aria-hidden="true">Belgian Chocolate Royale <span class="marquee-sep"></span></span>
@@ -246,179 +224,249 @@
         </div>
     </div>
 
-    <!-- BENTO: WHAT WE OFFER -->
+    <!-- REAL PHOTOGRAPHY 3D AISLES -->
     <section class="section-atelier" data-reveal-group>
         <div class="container">
-            <div class="section-header-atelier" data-reveal-item>
-                <span class="eyebrow-pill">Curated Cold-Chain Aisles</span>
-                <h2 class="section-title-atelier">Everything Fresh From the House of Amul</h2>
-                <p class="section-subtitle-atelier">From chilled evening cones to morning milk pouches and wholesale party tubs—kept at strict cold-chain temperatures.</p>
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5" data-reveal-item>
+                <div class="section-header-atelier mb-0">
+                    <span class="eyebrow-pill">Explore Four Cold-Chain Aisles</span>
+                    <h2 class="section-title-atelier mb-0">Everything Fresh From the House of Amul</h2>
+                </div>
+                <p class="text-secondary mb-0" style="max-width: 38ch;">From evening scoops and party tubs to daily kitchen staples—kept chilled to perfection.</p>
             </div>
 
             <div class="row g-4">
                 <div class="col-md-6 col-lg-3" data-reveal-item>
-                    <a href="products.html#ice-cream" class="card-3d-tilt bento-offer-card">
-                        <div>
-                            <div class="bento-icon-badge bento-berry">
-                                <i class="bi bi-snow2"></i>
-                            </div>
-                            <h3 class="h4 mb-2">Ice Creams &amp; Desserts</h3>
-                            <p class="text-secondary small mb-0">19+ cups, crunchy cones, Chocobars, family party tubs, and special-order ice cream cakes.</p>
+                    <a href="products.html#ice-cream" class="aisle-photo-card card-3d-tilt">
+                        <div class="aisle-media-frame">
+                            <span class="aisle-count-badge">19 Flavors &amp; Formats</span>
+                            <img src="images/Ice Cream Collection.jpg" alt="Amul Ice Creams and Frozen Desserts" loading="lazy" />
                         </div>
-                        <span class="bento-link-arrow">Browse Ice Creams <i class="bi bi-arrow-right"></i></span>
+                        <div class="aisle-photo-scrim">
+                            <div>
+                                <h3>Ice Creams &amp; Cones</h3>
+                                <p class="small text-white-50 mb-2">Tricones, Chocobars, Rajbhog family tubs &amp; celebration cakes.</p>
+                            </div>
+                            <span class="small fw-semibold text-warning">Explore Ice Creams <i class="bi bi-arrow-right ms-1"></i></span>
+                        </div>
                     </a>
                 </div>
 
                 <div class="col-md-6 col-lg-3" data-reveal-item>
-                    <a href="products.html#butter-cheese" class="card-3d-tilt bento-offer-card">
-                        <div>
-                            <div class="bento-icon-badge bento-saffron">
-                                <i class="bi bi-grid-1x2-fill"></i>
-                            </div>
-                            <h3 class="h4 mb-2">Butter, Cheese &amp; Paneer</h3>
-                            <p class="text-secondary small mb-0">Iconic Amul Butter, Mozzarella, Pizza Cheese, Cheese Spreads, and soft Malai Paneer.</p>
+                    <a href="products.html#butter-cheese" class="aisle-photo-card card-3d-tilt">
+                        <div class="aisle-media-frame">
+                            <span class="aisle-count-badge">9 Dairy Classics</span>
+                            <img src="images/Dairy Products.jpg" alt="Amul Butter Cheese and Paneer" loading="lazy" />
                         </div>
-                        <span class="bento-link-arrow">Explore Dairy Pantry <i class="bi bi-arrow-right"></i></span>
+                        <div class="aisle-photo-scrim">
+                            <div>
+                                <h3>Butter, Cheese &amp; Paneer</h3>
+                                <p class="small text-white-50 mb-2">Iconic salted butter, Mozzarella, slices &amp; soft Malai Paneer.</p>
+                            </div>
+                            <span class="small fw-semibold text-warning">Browse Pantry <i class="bi bi-arrow-right ms-1"></i></span>
+                        </div>
                     </a>
                 </div>
 
                 <div class="col-md-6 col-lg-3" data-reveal-item>
-                    <a href="products.html#milk" class="card-3d-tilt bento-offer-card">
-                        <div>
-                            <div class="bento-icon-badge bento-blue">
-                                <i class="bi bi-droplet-fill"></i>
-                            </div>
-                            <h3 class="h4 mb-2">Fresh Milk, Dahi &amp; Ghee</h3>
-                            <p class="text-secondary small mb-0">Daily Amul Gold, Taaza, Shakti, Masti Dahi, Pure Cow Ghee, and Mithai Mate essentials.</p>
+                    <a href="products.html#milk" class="aisle-photo-card card-3d-tilt">
+                        <div class="aisle-media-frame">
+                            <span class="aisle-count-badge">8 Daily Staples</span>
+                            <img src="images/Amul Pure Ghee.jpg" alt="Amul Milk Dahi and Pure Ghee" loading="lazy" />
                         </div>
-                        <span class="bento-link-arrow">View Daily Essentials <i class="bi bi-arrow-right"></i></span>
+                        <div class="aisle-photo-scrim">
+                            <div>
+                                <h3>Milk, Dahi &amp; Ghee</h3>
+                                <p class="small text-white-50 mb-2">Amul Gold, Taaza, Masti Dahi, Pure Ghee &amp; Mithai Mate.</p>
+                            </div>
+                            <span class="small fw-semibold text-warning">Shop Daily Milk <i class="bi bi-arrow-right ms-1"></i></span>
+                        </div>
                     </a>
                 </div>
 
                 <div class="col-md-6 col-lg-3" data-reveal-item>
-                    <a href="products.html#beverages" class="card-3d-tilt bento-offer-card">
-                        <div>
-                            <div class="bento-icon-badge bento-pistachio">
-                                <i class="bi bi-cup-straw"></i>
-                            </div>
-                            <h3 class="h4 mb-2">Chilled Beverages</h3>
-                            <p class="text-secondary small mb-0">Ice-cold Amul Kool flavors, Mango &amp; Rose Lassi, and spiced Masti Chaas ready to sip.</p>
+                    <a href="products.html#beverages" class="aisle-photo-card card-3d-tilt">
+                        <div class="aisle-media-frame">
+                            <span class="aisle-count-badge">9 Chilled Coolers</span>
+                            <img src="images/Refreshing Beverages.jpg" alt="Amul Kool and Lassi Beverages" loading="lazy" />
                         </div>
-                        <span class="bento-link-arrow">Cool Down Now <i class="bi bi-arrow-right"></i></span>
+                        <div class="aisle-photo-scrim">
+                            <div>
+                                <h3>Chilled Beverages</h3>
+                                <p class="small text-white-50 mb-2">Amul Kool Cafe, Kesar, Mango Lassi, Rose Lassi &amp; Chaas.</p>
+                            </div>
+                            <span class="small fw-semibold text-warning">Cool Down Now <i class="bi bi-arrow-right ms-1"></i></span>
+                        </div>
                     </a>
                 </div>
-            </div>
-
-            <div class="mt-4 p-4 rounded-4 bg-white border d-flex flex-wrap align-items-center justify-content-between gap-3 shadow-sm" data-reveal-item>
-                <div class="d-flex align-items-center gap-3">
-                    <span class="bento-icon-badge bento-blue mb-0" style="width:46px;height:46px;font-size:1.25rem;">
-                        <i class="bi bi-boxes"></i>
-                    </span>
-                    <div>
-                        <strong class="d-block">Retail &amp; Wholesale Bulk Orders Available</strong>
-                        <span class="small text-secondary">Weddings, birthday parties, restaurants &amp; local events across Palghar &amp; Kudan.</span>
-                    </div>
-                </div>
-                <a href="enquiry.html" class="btn-atelier-primary btn-magnetic">Request Bulk Quote</a>
             </div>
         </div>
     </section>
 
-    <!-- FEATURED SCOOPS & BESTSELLERS -->
-    <section class="section-atelier pt-2" data-reveal-group>
+    <!-- INTERACTIVE PARLOR CROWN JEWELS SPOTLIGHT -->
+    <section class="section-atelier pt-0" data-reveal-group>
+        <div class="container">
+            <div class="crown-showcase-card p-3 p-lg-5" data-reveal-item>
+                <div class="row g-4 g-lg-5 align-items-center">
+                    <div class="col-lg-5">
+                        <span class="eyebrow-pill mb-3"><i class="bi bi-stars text-warning"></i> Parlor Crown Jewels</span>
+                        <h2 class="section-title-atelier h2 mb-3">Pick a Neighborhood Favorite</h2>
+                        <p class="text-secondary small mb-4">Tap any signature treat to inspect tasting notes, pack size, and reserve at our Pachmarg counter.</p>
+
+                        <div class="d-grid gap-2" id="crownSelector">
+                            <button type="button" class="crown-tab-btn active"
+                                data-crown-title="Amul Tricone Crunch"
+                                data-crown-tag="Bestseller • 120ml Cone"
+                                data-crown-price="₹50"
+                                data-crown-desc="Crispy waffle cone lined with dark chocolate, layered with vanilla, strawberry swirl, rich fudge topping &amp; roasted nuts."
+                                data-crown-img="images/Tricone.jpg"
+                                data-crown-href="enquiry.html?product=Tricone&size=120ml&price=₹50&category=ice-cream">
+                                <div><strong class="d-block">Amul Tricone Crunch</strong><span class="small text-secondary">Triple-layer crispy wafer cone</span></div>
+                                <span class="font-mono-tag fw-bold crown-tab-price">₹50</span>
+                            </button>
+
+                            <button type="button" class="crown-tab-btn"
+                                data-crown-title="Royal Rajbhog Family Tub"
+                                data-crown-tag="Festive Classic • 1L Tub"
+                                data-crown-price="₹220"
+                                data-crown-desc="Inspired by royal Indian mithai—infused with aromatic saffron, cardamom, cashews, almonds &amp; plump golden raisins."
+                                data-crown-img="images/Rajbhog Ice Cream.jpg"
+                                data-crown-href="enquiry.html?product=Rajbhog Ice Cream&size=1L&price=₹220&category=ice-cream">
+                                <div><strong class="d-block">Royal Rajbhog Tub</strong><span class="small text-secondary">Saffron &amp; dry-fruit indulgence</span></div>
+                                <span class="font-mono-tag fw-bold crown-tab-price">₹220</span>
+                            </button>
+
+                            <button type="button" class="crown-tab-btn"
+                                data-crown-title="Kesar Pista Heritage"
+                                data-crown-tag="Signature • 1L Family Pack"
+                                data-crown-price="₹230"
+                                data-crown-desc="Silky golden saffron ice cream loaded with crunchy green pistachio kernels—a staple for family dinners."
+                                data-crown-img="images/Kesar Pista Ice Cream.jpg"
+                                data-crown-href="enquiry.html?product=Kesar Pista Ice Cream&size=1L&price=₹230&category=ice-cream">
+                                <div><strong class="d-block">Kesar Pista Heritage</strong><span class="small text-secondary">Aromatic saffron &amp; pistachio</span></div>
+                                <span class="font-mono-tag fw-bold crown-tab-price">₹230</span>
+                            </button>
+
+                            <button type="button" class="crown-tab-btn"
+                                data-crown-title="Belgian Chocolate Royale"
+                                data-crown-tag="Rich Stick Bar • 80ml"
+                                data-crown-price="₹60"
+                                data-crown-desc="Velvety dark chocolate ice cream dipped in a thick snap-crisp cocoa shell studded with roasted nut crunch."
+                                data-crown-img="images/Chocolate Royale.jpg"
+                                data-crown-href="enquiry.html?product=Chocolate Royale&size=80ml&price=₹60&category=ice-cream">
+                                <div><strong class="d-block">Chocolate Royale Bar</strong><span class="small text-secondary">Thick Belgian-style cocoa dip</span></div>
+                                <span class="font-mono-tag fw-bold crown-tab-price">₹60</span>
+                            </button>
+
+                            <button type="button" class="crown-tab-btn"
+                                data-crown-title="Celebration Ice Cream Cake"
+                                data-crown-tag="Custom Order • 500g / 1kg"
+                                data-crown-price="₹450 – ₹850"
+                                data-crown-desc="Multi-layered frozen celebration cakes crafted for birthdays, anniversaries &amp; Pachmarg neighborhood parties."
+                                data-crown-img="images/Ice Cream Cake.jpg"
+                                data-crown-href="enquiry.html?product=Ice Cream Cake&size=500g/1kg&price=₹450 - ₹850&category=ice-cream">
+                                <div><strong class="d-block">Celebration Ice Cream Cake</strong><span class="small text-secondary">Advance order for events</span></div>
+                                <span class="font-mono-tag fw-bold crown-tab-price">₹450+</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="crown-preview-stage mb-3">
+                            <img id="crownPreviewImg" src="images/Tricone.jpg" alt="Amul Tricone Crunch" />
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 px-1">
+                            <div style="max-width: 46ch;">
+                                <span class="font-mono-tag text-primary fw-bold d-block mb-1" id="crownPreviewTag">Bestseller • 120ml Cone</span>
+                                <h3 class="h4 mb-1" id="crownPreviewTitle">Amul Tricone Crunch</h3>
+                                <p class="small text-secondary mb-0" id="crownPreviewDesc">Crispy waffle cone lined with dark chocolate, layered with vanilla, strawberry swirl, rich fudge topping &amp; roasted nuts.</p>
+                            </div>
+                            <div class="text-lg-end">
+                                <div class="font-display fs-3 fw-bold text-dark mb-2" id="crownPreviewPrice">₹50</div>
+                                <a href="enquiry.html?product=Tricone&size=120ml&price=₹50&category=ice-cream" id="crownPreviewLink" class="btn-atelier-crimson py-2 px-4">
+                                    <i class="bi bi-bag-plus"></i> Reserve / Enquire
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DARK COCOA HERITAGE COLLAGE & COLD-CHAIN STORY -->
+    <section class="section-atelier cocoa-band" data-reveal-group>
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-reveal-item>
+                    <div class="collage-stack">
+                        <img src="images/iceindex.webp" alt="Amul Products Collection at Shree Laxmi Amul Shopiee" class="collage-primary-img" width="945" height="531" loading="lazy" />
+                        <img src="images/shop (1).jpg" alt="Shree Laxmi Amul Shopiee Storefront in Pachmarg" class="collage-secondary-img" loading="lazy" />
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-reveal-item>
+                    <span class="eyebrow-pill" style="background: rgba(255,255,255,0.1); color: #FDE68A; border-color: rgba(255,255,255,0.16);">
+                        Serving Pachmarg Since 2014
+                    </span>
+                    <h2 class="section-title-atelier mt-3">Pure Dairy Integrity. Family Warmth.</h2>
+                    <p class="section-subtitle-atelier mb-4">
+                        Recognized officially by GCMMF, Shree Laxmi Amul Shopiee brings zero-compromise cold-chain storage, honest MRP pricing, and bulk event support straight to Delwadi &amp; Kudan.
+                    </p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-4">
+                            <div class="stat-number-xl" data-count-to="12" data-count-suffix="+">12+</div>
+                            <div class="small text-white-50">Years Serving</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number-xl" data-count-to="45" data-count-suffix="+">45+</div>
+                            <div class="small text-white-50">Amul Classics</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number-xl">7–11</div>
+                            <div class="small text-white-50">Daily AM–PM</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <div class="glass-dark-card p-3">
+                                <i class="bi bi-patch-check-fill text-warning fs-5 mb-1 d-block"></i>
+                                <strong class="d-block">100% Genuine GCMMF</strong>
+                                <span class="small text-white-50">Verified batch freshness &amp; direct supply.</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="glass-dark-card p-3">
+                                <i class="bi bi-boxes text-info fs-5 mb-1 d-block"></i>
+                                <strong class="d-block">Wholesale &amp; Events</strong>
+                                <span class="small text-white-50">Custom party tubs, caterers &amp; weddings.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="about.html" class="btn-atelier-crimson btn-magnetic">Read Our Story <i class="bi bi-arrow-right"></i></a>
+                        <a href="gallery.html" class="btn-atelier-outline" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2);">Tour Store Gallery</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNATURE DAILY PICKS -->
+    <section class="section-atelier" data-reveal-group>
         <div class="container">
             <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4" data-reveal-item>
                 <div>
-                    <span class="eyebrow-pill">Most Loved at Pachmarg</span>
-                    <h2 class="section-title-atelier mb-0">Signature Scoops &amp; Bestsellers</h2>
+                    <span class="eyebrow-pill">Store Favorites</span>
+                    <h2 class="section-title-atelier mb-0">Daily Essentials &amp; Chilled Treats</h2>
                 </div>
-                <a href="products.html" class="btn-atelier-outline">
-                    <span>View All 45+ Products</span>
-                    <i class="bi bi-grid"></i>
-                </a>
+                <a href="products.html" class="btn-atelier-outline">View All 45+ Items <i class="bi bi-grid"></i></a>
             </div>
 
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-                <div class="col" data-reveal-item>
-                    <article class="product-atelier-card card-3d-tilt">
-                        <div class="product-media-frame">
-                            <span class="product-pill-tag tag-crimson">Popular</span>
-                            <img src="images/Tricone.jpg" alt="Amul Tricone Ice Cream" loading="lazy" width="400" height="300" />
-                        </div>
-                        <div class="product-card-body">
-                            <h3 class="product-card-title">Amul Tricone</h3>
-                            <p class="product-card-desc">Crispy chocolate-lined waffle cone loaded with rich vanilla, chocolate sauce &amp; roasted nuts.</p>
-                            <div class="product-meta-row">
-                                <span class="product-size-chip">120ml</span>
-                                <span class="product-price-chip">₹50</span>
-                            </div>
-                            <a href="enquiry.html?product=Tricone&size=120ml&price=₹50&category=ice-cream" class="btn-enquire-card">
-                                <i class="bi bi-bag-plus"></i> Enquire Now
-                            </a>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="col" data-reveal-item>
-                    <article class="product-atelier-card card-3d-tilt">
-                        <div class="product-media-frame">
-                            <span class="product-pill-tag tag-gold">Royal</span>
-                            <img src="images/Kesar Pista Ice Cream.jpg" alt="Amul Kesar Pista Ice Cream" loading="lazy" width="400" height="300" />
-                        </div>
-                        <div class="product-card-body">
-                            <h3 class="product-card-title">Kesar Pista Ice Cream</h3>
-                            <p class="product-card-desc">Aromatic saffron cream studded with crunchy green pistachios in a family-size tub.</p>
-                            <div class="product-meta-row">
-                                <span class="product-size-chip">1L Tub</span>
-                                <span class="product-price-chip">₹230</span>
-                            </div>
-                            <a href="enquiry.html?product=Kesar Pista Ice Cream&size=1L&price=₹230&category=ice-cream" class="btn-enquire-card">
-                                <i class="bi bi-bag-plus"></i> Enquire Now
-                            </a>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="col" data-reveal-item>
-                    <article class="product-atelier-card card-3d-tilt">
-                        <div class="product-media-frame">
-                            <span class="product-pill-tag tag-crimson">Festive</span>
-                            <img src="images/Rajbhog Ice Cream.jpg" alt="Amul Rajbhog Ice Cream" loading="lazy" width="400" height="300" />
-                        </div>
-                        <div class="product-card-body">
-                            <h3 class="product-card-title">Rajbhog Ice Cream</h3>
-                            <p class="product-card-desc">Traditional saffron-cardamom indulgence crafted with cashew, almond &amp; golden raisins.</p>
-                            <div class="product-meta-row">
-                                <span class="product-size-chip">1L Tub</span>
-                                <span class="product-price-chip">₹220</span>
-                            </div>
-                            <a href="enquiry.html?product=Rajbhog Ice Cream&size=1L&price=₹220&category=ice-cream" class="btn-enquire-card">
-                                <i class="bi bi-bag-plus"></i> Enquire Now
-                            </a>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="col" data-reveal-item>
-                    <article class="product-atelier-card card-3d-tilt">
-                        <div class="product-media-frame">
-                            <span class="product-pill-tag">Celebration</span>
-                            <img src="images/Ice Cream Cake.jpg" alt="Amul Ice Cream Cake" loading="lazy" width="400" height="300" />
-                        </div>
-                        <div class="product-card-body">
-                            <h3 class="product-card-title">Ice Cream Cake</h3>
-                            <p class="product-card-desc">Layered frozen celebration cakes for birthdays and gatherings—available on advance order.</p>
-                            <div class="product-meta-row">
-                                <span class="product-size-chip">500g / 1kg</span>
-                                <span class="product-price-chip">₹450 – ₹850</span>
-                            </div>
-                            <a href="enquiry.html?product=Ice Cream Cake&size=500g/1kg&price=₹450 - ₹850&category=ice-cream" class="btn-enquire-card">
-                                <i class="bi bi-bag-plus"></i> Enquire Now
-                            </a>
-                        </div>
-                    </article>
-                </div>
-
                 <div class="col" data-reveal-item>
                     <article class="product-atelier-card card-3d-tilt">
                         <div class="product-media-frame">
@@ -427,14 +475,9 @@
                         </div>
                         <div class="product-card-body">
                             <h3 class="product-card-title">Amul Butter</h3>
-                            <p class="product-card-desc">India's iconic pasteurised golden butter—utterly butterly delicious for toast &amp; pav bhaji.</p>
-                            <div class="product-meta-row">
-                                <span class="product-size-chip">100g / 500g</span>
-                                <span class="product-price-chip">₹55 – ₹245</span>
-                            </div>
-                            <a href="enquiry.html?product=Amul Butter&size=100g/500g&price=₹55 - ₹245&category=butter-cheese" class="btn-enquire-card">
-                                <i class="bi bi-bag-plus"></i> Enquire Now
-                            </a>
+                            <p class="product-card-desc">India's iconic pasteurised golden butter for toast, parathas &amp; pav bhaji.</p>
+                            <div class="product-meta-row"><span class="product-size-chip">100g / 500g</span><span class="product-price-chip">₹55 – ₹245</span></div>
+                            <a href="enquiry.html?product=Amul Butter&size=100g/500g&price=₹55 - ₹245&category=butter-cheese" class="btn-enquire-card"><i class="bi bi-bag-plus"></i> Enquire Availability</a>
                         </div>
                     </article>
                 </div>
@@ -447,14 +490,9 @@
                         </div>
                         <div class="product-card-body">
                             <h3 class="product-card-title">Amul Taaza Milk</h3>
-                            <p class="product-card-desc">Fresh toned milk with balanced nutrition and pure dairy taste for everyday family use.</p>
-                            <div class="product-meta-row">
-                                <span class="product-size-chip">500ml / 1L</span>
-                                <span class="product-price-chip">₹25 – ₹49</span>
-                            </div>
-                            <a href="enquiry.html?product=Amul Taaza Milk&size=500ml/1L&price=₹25 - ₹49&category=milk" class="btn-enquire-card">
-                                <i class="bi bi-bag-plus"></i> Enquire Now
-                            </a>
+                            <p class="product-card-desc">Fresh toned milk with balanced nutrition for everyday morning tea &amp; cooking.</p>
+                            <div class="product-meta-row"><span class="product-size-chip">500ml / 1L</span><span class="product-price-chip">₹25 – ₹49</span></div>
+                            <a href="enquiry.html?product=Amul Taaza Milk&size=500ml/1L&price=₹25 - ₹49&category=milk" class="btn-enquire-card"><i class="bi bi-bag-plus"></i> Enquire Availability</a>
                         </div>
                     </article>
                 </div>
@@ -467,14 +505,9 @@
                         </div>
                         <div class="product-card-body">
                             <h3 class="product-card-title">Mango Lassi</h3>
-                            <p class="product-card-desc">Creamy cultured dairy blended with luscious ripe mango pulp—served ice cold.</p>
-                            <div class="product-meta-row">
-                                <span class="product-size-chip">200ml / 1L</span>
-                                <span class="product-price-chip">₹25 – ₹90</span>
-                            </div>
-                            <a href="enquiry.html?product=Mango Lassi&size=200ml/1L&price=₹25 - ₹90&category=beverages" class="btn-enquire-card">
-                                <i class="bi bi-bag-plus"></i> Enquire Now
-                            </a>
+                            <p class="product-card-desc">Creamy cultured dairy blended with ripe mango pulp—chilled &amp; ready to drink.</p>
+                            <div class="product-meta-row"><span class="product-size-chip">200ml / 1L</span><span class="product-price-chip">₹25 – ₹90</span></div>
+                            <a href="enquiry.html?product=Mango Lassi&size=200ml/1L&price=₹25 - ₹90&category=beverages" class="btn-enquire-card"><i class="bi bi-bag-plus"></i> Enquire Availability</a>
                         </div>
                     </article>
                 </div>
@@ -482,19 +515,14 @@
                 <div class="col" data-reveal-item>
                     <article class="product-atelier-card card-3d-tilt">
                         <div class="product-media-frame">
-                            <span class="product-pill-tag">Crunch</span>
-                            <img src="images/Chocolate Royale.jpg" alt="Amul Chocolate Royale" loading="lazy" width="400" height="300" />
+                            <span class="product-pill-tag tag-crimson">Crunchy</span>
+                            <img src="images/Almond Bar.jpg" alt="Amul Almond Bar" loading="lazy" width="400" height="300" />
                         </div>
                         <div class="product-card-body">
-                            <h3 class="product-card-title">Chocolate Royale</h3>
-                            <p class="product-card-desc">Velvety chocolate bar coated in thick Belgian-style dark cocoa shell and roasted crunch.</p>
-                            <div class="product-meta-row">
-                                <span class="product-size-chip">80ml</span>
-                                <span class="product-price-chip">₹60</span>
-                            </div>
-                            <a href="enquiry.html?product=Chocolate Royale&size=80ml&price=₹60&category=ice-cream" class="btn-enquire-card">
-                                <i class="bi bi-bag-plus"></i> Enquire Now
-                            </a>
+                            <h3 class="product-card-title">Amul Almond Bar</h3>
+                            <p class="product-card-desc">Velvety vanilla center wrapped in crisp chocolate &amp; roasted almond bits.</p>
+                            <div class="product-meta-row"><span class="product-size-chip">75ml</span><span class="product-price-chip">₹50</span></div>
+                            <a href="enquiry.html?product=Almond Bar&size=75ml&price=₹50&category=ice-cream" class="btn-enquire-card"><i class="bi bi-bag-plus"></i> Enquire Availability</a>
                         </div>
                     </article>
                 </div>
@@ -502,132 +530,48 @@
         </div>
     </section>
 
-    <!-- DARK COCOA HERITAGE & WHY CHOOSE US -->
-    <section class="section-atelier cocoa-band" data-reveal-group>
-        <div class="container">
-            <div class="row align-items-center g-5 mb-5">
-                <div class="col-lg-6" data-reveal-item>
-                    <span class="eyebrow-pill" style="background: rgba(255,255,255,0.1); color: #FDE68A; border-color: rgba(255,255,255,0.16);">
-                        Serving Pachmarg Since 2014
-                    </span>
-                    <h2 class="section-title-atelier mt-3">Trusted Neighborhood Parlor, Powered by Pure Dairy Cold-Chain.</h2>
-                    <p class="section-subtitle-atelier mb-4">
-                        As an official GCMMF-recognized Amul outlet in Pachmarg, Delwadi, we pair family hospitality with uncompromising freezer discipline—so every scoop keeps its velvety texture from factory to spoon.
-                    </p>
-
-                    <div class="row g-3 mb-4">
-                        <div class="col-6 col-sm-4">
-                            <div class="stat-number-xl" data-count-to="12" data-count-suffix="+">12+</div>
-                            <div class="small text-white-50">Years in Pachmarg</div>
-                        </div>
-                        <div class="col-6 col-sm-4">
-                            <div class="stat-number-xl" data-count-to="45" data-count-suffix="+">45+</div>
-                            <div class="small text-white-50">Authentic Amul SKUs</div>
-                        </div>
-                        <div class="col-12 col-sm-4">
-                            <div class="stat-number-xl">7–11</div>
-                            <div class="small text-white-50">Daily AM to PM Hours</div>
-                        </div>
-                    </div>
-
-                    <div class="d-flex flex-wrap gap-3">
-                        <a href="about.html" class="btn-atelier-crimson btn-magnetic">
-                            <span>Read Our Story</span>
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                        <a href="gallery.html" class="btn-atelier-outline" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2);">
-                            <i class="bi bi-images"></i>
-                            <span>View Store Gallery</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="col-lg-6" data-reveal-item>
-                    <div class="row g-3">
-                        <div class="col-12">
-                            <div class="rounded-4 overflow-hidden border border-white border-opacity-10 shadow-lg">
-                                <img src="images/iceindex.webp" alt="Amul Products Display at Shree Laxmi Amul Shopiee" class="w-100 object-fit-cover" style="max-height: 310px;" width="945" height="531" loading="lazy" />
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="glass-dark-card">
-                                <i class="bi bi-patch-check-fill text-warning fs-4 mb-2 d-block"></i>
-                                <h3 class="h5 mb-1">100% Genuine Amul</h3>
-                                <p class="small text-white-50 mb-0">Authorized GCMMF outlet with verified batch freshness.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="glass-dark-card">
-                                <i class="bi bi-shield-check text-info fs-4 mb-2 d-block"></i>
-                                <h3 class="h5 mb-1">FSSAI Certified</h3>
-                                <p class="small text-white-50 mb-0">Strict -18°C ice cream freezers &amp; spotless hygiene.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NEIGHBORHOOD VOICES -->
-    <section class="section-atelier" data-reveal-group>
+    <!-- COMMUNITY LOVE -->
+    <section class="section-atelier pt-0" data-reveal-group>
         <div class="container">
             <div class="text-center mx-auto mb-5" style="max-width: 640px;" data-reveal-item>
                 <span class="eyebrow-pill">Community Love</span>
-                <h2 class="section-title-atelier">What Our Neighbors Say</h2>
+                <h2 class="section-title-atelier">Trusted by Pachmarg Families &amp; Chefs</h2>
             </div>
 
             <div class="row g-4">
                 <div class="col-md-4" data-reveal-item>
                     <div class="card-3d-tilt p-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <div class="text-warning mb-3" aria-label="5 out of 5 stars">
-                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                            </div>
+                            <div class="text-warning mb-3" aria-label="5 out of 5 stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                             <p class="mb-4 text-secondary">"I've been shopping at Shree Laxmi Amul Shopiee for years. The quality of their products is consistently excellent, and the staff is always helpful and friendly. The best place to get Amul products in Pachmarg!"</p>
                         </div>
                         <div class="d-flex align-items-center gap-3 pt-3 border-top">
-                            <span class="bento-icon-badge bento-blue mb-0" style="width:42px;height:42px;font-size:1.1rem;">SP</span>
-                            <div>
-                                <strong class="d-block">Suresh Patel</strong>
-                                <span class="small text-muted">Regular Customer</span>
-                            </div>
+                            <span class="bento-icon-badge bento-blue mb-0" style="width:42px;height:42px;font-size:1rem;">SP</span>
+                            <div><strong class="d-block">Suresh Patel</strong><span class="small text-muted">Regular Customer</span></div>
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-4" data-reveal-item>
                     <div class="card-3d-tilt p-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <div class="text-warning mb-3" aria-label="4.5 out of 5 stars">
-                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
-                            </div>
+                            <div class="text-warning mb-3" aria-label="4.5 out of 5 stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
                             <p class="mb-4 text-secondary">"Their ice cream selection is amazing! My kids love visiting the shop after school. The prices are fair and the store is always clean and well-maintained. Highly recommended!"</p>
                         </div>
                         <div class="d-flex align-items-center gap-3 pt-3 border-top">
-                            <span class="bento-icon-badge bento-berry mb-0" style="width:42px;height:42px;font-size:1.1rem;">PS</span>
-                            <div>
-                                <strong class="d-block">Priya Sharma</strong>
-                                <span class="small text-muted">Local Family</span>
-                            </div>
+                            <span class="bento-icon-badge bento-berry mb-0" style="width:42px;height:42px;font-size:1rem;">PS</span>
+                            <div><strong class="d-block">Priya Sharma</strong><span class="small text-muted">Local Family</span></div>
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-4" data-reveal-item>
                     <div class="card-3d-tilt p-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <div class="text-warning mb-3" aria-label="5 out of 5 stars">
-                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                            </div>
+                            <div class="text-warning mb-3" aria-label="5 out of 5 stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                             <p class="mb-4 text-secondary">"As a restaurant owner, I depend on Shree Laxmi Amul Shopiee for bulk supplies of cheese and butter. Their wholesale prices are competitive and delivery is always on time. Great business partner!"</p>
                         </div>
                         <div class="d-flex align-items-center gap-3 pt-3 border-top">
-                            <span class="bento-icon-badge bento-saffron mb-0" style="width:42px;height:42px;font-size:1.1rem;">RM</span>
-                            <div>
-                                <strong class="d-block">Raj Malhotra</strong>
-                                <span class="small text-muted">Restaurant Owner</span>
-                            </div>
+                            <span class="bento-icon-badge bento-saffron mb-0" style="width:42px;height:42px;font-size:1rem;">RM</span>
+                            <div><strong class="d-block">Raj Malhotra</strong><span class="small text-muted">Restaurant Owner</span></div>
                         </div>
                     </div>
                 </div>
@@ -635,7 +579,7 @@
         </div>
     </section>
 
-    <!-- VISIT US TODAY & LOCATION CONCIERGE -->
+    <!-- VISIT US TODAY -->
     <section class="section-atelier pt-0" data-reveal-group>
         <div class="container">
             <div class="atelier-surface-card" data-reveal-item>
@@ -659,36 +603,20 @@
                         <ul class="list-unstyled d-grid gap-3 mb-4">
                             <li class="d-flex gap-3">
                                 <i class="bi bi-geo-alt-fill text-danger fs-5"></i>
-                                <div>
-                                    <strong class="d-block">Address</strong>
-                                    <span class="text-secondary">210, Pachmarg Road, opp. Police Station, Delwadi, Kudan, Maharashtra 401502</span>
-                                </div>
+                                <div><strong class="d-block">Address</strong><span class="text-secondary">210, Pachmarg Road, opp. Police Station, Delwadi, Kudan, Maharashtra 401502</span></div>
                             </li>
                             <li class="d-flex gap-3">
                                 <i class="bi bi-clock-fill text-primary fs-5"></i>
-                                <div>
-                                    <strong class="d-block">Store Timing</strong>
-                                    <span class="text-secondary">Open Daily – 7:00 AM to 11:00 PM</span>
-                                </div>
+                                <div><strong class="d-block">Store Timing</strong><span class="text-secondary">Open Daily – 7:00 AM to 11:00 PM</span></div>
                             </li>
                             <li class="d-flex gap-3">
                                 <i class="bi bi-telephone-fill text-success fs-5"></i>
-                                <div>
-                                    <strong class="d-block">Phone &amp; WhatsApp</strong>
-                                    <a href="tel:+919890377098" class="text-decoration-none fw-semibold">+91 9890377098</a>
-                                </div>
+                                <div><strong class="d-block">Phone &amp; WhatsApp</strong><a href="tel:+919890377098" class="text-decoration-none fw-semibold">+91 9890377098</a></div>
                             </li>
                         </ul>
-
                         <div class="d-flex flex-wrap gap-2">
-                            <a href="https://maps.app.goo.gl/pG3D8cZ4Udd39mgs9" target="_blank" rel="noopener noreferrer" class="btn-atelier-crimson btn-magnetic">
-                                <i class="bi bi-map"></i>
-                                <span>Get Directions</span>
-                            </a>
-                            <a href="contact.html" class="btn-atelier-outline">
-                                <i class="bi bi-chat-dots"></i>
-                                <span>Send Message</span>
-                            </a>
+                            <a href="https://maps.app.goo.gl/pG3D8cZ4Udd39mgs9" target="_blank" rel="noopener noreferrer" class="btn-atelier-crimson btn-magnetic"><i class="bi bi-map"></i> Get Directions</a>
+                            <a href="contact.html" class="btn-atelier-outline"><i class="bi bi-chat-dots"></i> Contact Us</a>
                         </div>
                     </div>
                 </div>
@@ -704,13 +632,8 @@
         <div class="row g-4 pb-4">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    <span class="brand-logo-frame">
-                        <img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" width="44" height="44" loading="lazy" />
-                    </span>
-                    <div>
-                        <h2 class="h5 mb-0">Shree Laxmi Amul Shopiee</h2>
-                        <span class="small text-warning">Amul – The Taste of India</span>
-                    </div>
+                    <span class="brand-logo-frame"><img src="Amul.jpg" alt="Shree Laxmi Amul Shopiee Logo" width="44" height="44" loading="lazy" /></span>
+                    <div><h2 class="h5 mb-0">Shree Laxmi Amul Shopiee</h2><span class="small text-warning">Amul – The Taste of India</span></div>
                 </div>
                 <p class="small mb-4">Your one-stop destination for fresh, authentic Amul ice creams, milk, butter, cheese, paneer, and chilled beverages since 2014.</p>
                 <div class="d-flex gap-2 mb-3">
@@ -724,29 +647,21 @@
             </div>
 
             <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
-                <h3 class="h6 text-uppercase letter-spacing-1 mb-3">Explore</h3>
+                <h3 class="h6 text-uppercase mb-3">Explore</h3>
                 <ul class="list-unstyled footer-link-list small">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="products.html">Products</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
-                <h3 class="h6 text-uppercase letter-spacing-1 mb-3">Information</h3>
+                <h3 class="h6 text-uppercase mb-3">Information</h3>
                 <ul class="list-unstyled footer-link-list small">
-                    <li><a href="faq.html">FAQ</a></li>
-                    <li><a href="nutritional-info.html">Nutritional Info</a></li>
-                    <li><a href="enquiry.html">Product Enquiry</a></li>
-                    <li><a href="terms.html">Terms of Service</a></li>
-                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="faq.html">FAQ</a></li><li><a href="nutritional-info.html">Nutritional Info</a></li><li><a href="enquiry.html">Product Enquiry</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li>
                 </ul>
             </div>
 
             <div class="col-md-4 col-lg-3">
-                <h3 class="h6 text-uppercase letter-spacing-1 mb-3">Visit Store</h3>
+                <h3 class="h6 text-uppercase mb-3">Visit Store</h3>
                 <address class="small mb-0">
                     <p class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>210, Pachmarg Road, opp. Police Station, Delwadi, Kudan, Maharashtra 401502</p>
                     <p class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i><a href="tel:+919890377098">+91 9890377098</a></p>
@@ -757,14 +672,13 @@
 
         <hr class="border-light opacity-10 my-4" />
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small footer-bottom-clear">
             <p class="mb-0">&copy; <span id="currentYear">2026</span> Shree Laxmi Amul Shopiee. All Rights Reserved.</p>
             <a href="enquiry.html">Wholesale &amp; Party Enquiries</a>
         </div>
     </div>
 </footer>
 
-<!-- Floating Concierge Controls -->
 <a href="https://wa.me/919890377098" class="whatsapp-atelier" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
     <i class="bi bi-whatsapp fs-5"></i>
     <span>WhatsApp Order</span>
@@ -774,11 +688,44 @@
     <i class="bi bi-arrow-up"></i>
 </button>
 
-<!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script type="module" src="js/icecream-3d.js"></script>
 <script src="js/motion-choreography.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('#crownSelector .crown-tab-btn');
+    const img = document.getElementById('crownPreviewImg');
+    const tag = document.getElementById('crownPreviewTag');
+    const title = document.getElementById('crownPreviewTitle');
+    const desc = document.getElementById('crownPreviewDesc');
+    const price = document.getElementById('crownPreviewPrice');
+    const link = document.getElementById('crownPreviewLink');
+
+    btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            btns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (img) {
+                img.style.opacity = '0.35';
+                img.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    img.src = btn.dataset.crownImg;
+                    img.alt = btn.dataset.crownTitle;
+                    img.style.opacity = '1';
+                    img.style.transform = 'scale(1)';
+                }, 140);
+            }
+            if (tag) tag.textContent = btn.dataset.crownTag;
+            if (title) title.textContent = btn.dataset.crownTitle;
+            if (desc) desc.textContent = btn.dataset.crownDesc;
+            if (price) price.textContent = btn.dataset.crownPrice;
+            if (link) link.href = btn.dataset.crownHref;
+        });
+    });
+});
+</script>
 </body>
 </html>
